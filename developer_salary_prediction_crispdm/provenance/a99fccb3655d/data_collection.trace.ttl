@@ -1,0 +1,503 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr77/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_a99fccb3655d_data_collection
+    a prov:Activity ;
+    rdfs:label "Download and describe the datasets"@en ;
+    prov:startedAtTime "2026-12-09T16:39:12+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-09T16:39:37+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_a, res:exec_a99fccb3655d_environment .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "results.csv" ;
+    sc:contentSize "159525875 B" ;
+    sc:sha256 "7f2c2dbf6989d00b80a7351de4bb3af4b52b21cc52d5c947891bbc4f4e5cbe49" ;
+    sc:encodingFormat "application/vnd.ms-excel" ;
+    sc:contentUrl <https://github.com/StackExchange/Survey/raw/refs/heads/main/packages/archive/2024/results.csv> ;
+    prov:wasGeneratedBy res:exec_a99fccb3655d_data_collection ;
+    cr:recordSet res:exec_a99fccb3655d_surveyResultsCSV_file_records ;
+    rdfs:comment "Stack Overflow Developer Survey 2024, fielded 19 May - 20 June 2024; 65,437 qualified responses from 185 countries. Recruited mainly via Stack Overflow's own channels (self-selection). Salaries self-reported and converted to USD by Stack Overflow at the 11 June 2024 rate."@en ;
+    rdfs:comment "Same data as the Kaggle copy registered in the TUWEL Wiki; taken from Stack Overflow's official archive on GitHub to use the original source."@en .
+
+res:surveyResultsCSV
+    sc:distribution res:exec_a99fccb3655d_surveyResultsCSV_file .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_a99fccb3655d_surveyResultsCSV_file_field_ResponseId_1, res:exec_a99fccb3655d_surveyResultsCSV_file_field_MainBranch_2, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Age_3, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Employment_4, res:exec_a99fccb3655d_surveyResultsCSV_file_field_RemoteWork_5, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Check_6, res:exec_a99fccb3655d_surveyResultsCSV_file_field_CodingActivities_7, res:exec_a99fccb3655d_surveyResultsCSV_file_field_EdLevel_8, res:exec_a99fccb3655d_surveyResultsCSV_file_field_LearnCode_9, res:exec_a99fccb3655d_surveyResultsCSV_file_field_LearnCodeOnline_10, res:exec_a99fccb3655d_surveyResultsCSV_file_field_TechDoc_11, res:exec_a99fccb3655d_surveyResultsCSV_file_field_YearsCode_12, res:exec_a99fccb3655d_surveyResultsCSV_file_field_YearsCodePro_13, res:exec_a99fccb3655d_surveyResultsCSV_file_field_DevType_14, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OrgSize_15, res:exec_a99fccb3655d_surveyResultsCSV_file_field_PurchaseInfluence_16, res:exec_a99fccb3655d_surveyResultsCSV_file_field_BuyNewTool_17, res:exec_a99fccb3655d_surveyResultsCSV_file_field_BuildvsBuy_18, res:exec_a99fccb3655d_surveyResultsCSV_file_field_TechEndorse_19, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Country_20, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Currency_21, res:exec_a99fccb3655d_surveyResultsCSV_file_field_CompTotal_22, res:exec_a99fccb3655d_surveyResultsCSV_file_field_LanguageHaveWorkedWith_23, res:exec_a99fccb3655d_surveyResultsCSV_file_field_LanguageWantToWorkWith_24, res:exec_a99fccb3655d_surveyResultsCSV_file_field_LanguageAdmired_25, res:exec_a99fccb3655d_surveyResultsCSV_file_field_DatabaseHaveWorkedWith_26, res:exec_a99fccb3655d_surveyResultsCSV_file_field_DatabaseWantToWorkWith_27, res:exec_a99fccb3655d_surveyResultsCSV_file_field_DatabaseAdmired_28, res:exec_a99fccb3655d_surveyResultsCSV_file_field_PlatformHaveWorkedWith_29, res:exec_a99fccb3655d_surveyResultsCSV_file_field_PlatformWantToWorkWith_30, res:exec_a99fccb3655d_surveyResultsCSV_file_field_PlatformAdmired_31, res:exec_a99fccb3655d_surveyResultsCSV_file_field_WebframeHaveWorkedWith_32, res:exec_a99fccb3655d_surveyResultsCSV_file_field_WebframeWantToWorkWith_33, res:exec_a99fccb3655d_surveyResultsCSV_file_field_WebframeAdmired_34, res:exec_a99fccb3655d_surveyResultsCSV_file_field_EmbeddedHaveWorkedWith_35, res:exec_a99fccb3655d_surveyResultsCSV_file_field_EmbeddedWantToWorkWith_36, res:exec_a99fccb3655d_surveyResultsCSV_file_field_EmbeddedAdmired_37, res:exec_a99fccb3655d_surveyResultsCSV_file_field_MiscTechHaveWorkedWith_38, res:exec_a99fccb3655d_surveyResultsCSV_file_field_MiscTechWantToWorkWith_39, res:exec_a99fccb3655d_surveyResultsCSV_file_field_MiscTechAdmired_40, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ToolsTechHaveWorkedWith_41, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ToolsTechWantToWorkWith_42, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ToolsTechAdmired_43, res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWCollabToolsHaveWorkedWith_44, res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWCollabToolsWantToWorkWith_45, res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWCollabToolsAdmired_46, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OpSysPersonal_use_47, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OpSysProfessional_use_48, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackAsyncHaveWorkedWith_49, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackAsyncWantToWorkWith_50, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackAsyncAdmired_51, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackSyncHaveWorkedWith_52, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackSyncWantToWorkWith_53, res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackSyncAdmired_54, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISearchDevHaveWorkedWith_55, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISearchDevWantToWorkWith_56, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISearchDevAdmired_57, res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWSOSites_58, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOVisitFreq_59, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOAccount_60, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOPartFreq_61, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOHow_62, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOComm_63, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISelect_64, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISent_65, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIBen_66, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIAcc_67, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIComplex_68, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIToolCurrently_Using_69, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIToolInterested_in_Using_70, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIToolNot_interested_in_Using_71, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextMuch_more_integrated_72, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextNo_change_73, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextMore_integrated_74, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextLess_integrated_75, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextMuch_less_integrated_76, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIThreat_77, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIEthics_78, res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIChallenges_79, res:exec_a99fccb3655d_surveyResultsCSV_file_field_TBranch_80, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ICorPM_81, res:exec_a99fccb3655d_surveyResultsCSV_file_field_WorkExp_82, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_1_83, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_2_84, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_3_85, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_4_86, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_5_87, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_6_88, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_7_89, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_8_90, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_9_91, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frequency_1_92, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frequency_2_93, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frequency_3_94, res:exec_a99fccb3655d_surveyResultsCSV_file_field_TimeSearching_95, res:exec_a99fccb3655d_surveyResultsCSV_file_field_TimeAnswering_96, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frustration_97, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ProfessionalTech_98, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ProfessionalCloud_99, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ProfessionalQuestion_100, res:exec_a99fccb3655d_surveyResultsCSV_file_field_Industry_101, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_1_102, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_4_103, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_5_104, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_6_105, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_7_106, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_8_107, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_9_108, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_10_109, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_11_110, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SurveyLength_111, res:exec_a99fccb3655d_surveyResultsCSV_file_field_SurveyEase_112, res:exec_a99fccb3655d_surveyResultsCSV_file_field_ConvertedCompYearly_113, res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSat_114 .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ResponseId_1
+    a cr:Field ;
+    sc:name "ResponseId" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_MainBranch_2
+    a cr:Field ;
+    sc:name "MainBranch" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Age_3
+    a cr:Field ;
+    sc:name "Age" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Employment_4
+    a cr:Field ;
+    sc:name "Employment" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_RemoteWork_5
+    a cr:Field ;
+    sc:name "RemoteWork" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Check_6
+    a cr:Field ;
+    sc:name "Check" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_CodingActivities_7
+    a cr:Field ;
+    sc:name "CodingActivities" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_EdLevel_8
+    a cr:Field ;
+    sc:name "EdLevel" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_LearnCode_9
+    a cr:Field ;
+    sc:name "LearnCode" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_LearnCodeOnline_10
+    a cr:Field ;
+    sc:name "LearnCodeOnline" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_TechDoc_11
+    a cr:Field ;
+    sc:name "TechDoc" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_YearsCode_12
+    a cr:Field ;
+    sc:name "YearsCode" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_YearsCodePro_13
+    a cr:Field ;
+    sc:name "YearsCodePro" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_DevType_14
+    a cr:Field ;
+    sc:name "DevType" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OrgSize_15
+    a cr:Field ;
+    sc:name "OrgSize" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_PurchaseInfluence_16
+    a cr:Field ;
+    sc:name "PurchaseInfluence" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_BuyNewTool_17
+    a cr:Field ;
+    sc:name "BuyNewTool" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_BuildvsBuy_18
+    a cr:Field ;
+    sc:name "BuildvsBuy" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_TechEndorse_19
+    a cr:Field ;
+    sc:name "TechEndorse" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Country_20
+    a cr:Field ;
+    sc:name "Country" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Currency_21
+    a cr:Field ;
+    sc:name "Currency" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_CompTotal_22
+    a cr:Field ;
+    sc:name "CompTotal" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_LanguageHaveWorkedWith_23
+    a cr:Field ;
+    sc:name "LanguageHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_LanguageWantToWorkWith_24
+    a cr:Field ;
+    sc:name "LanguageWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_LanguageAdmired_25
+    a cr:Field ;
+    sc:name "LanguageAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_DatabaseHaveWorkedWith_26
+    a cr:Field ;
+    sc:name "DatabaseHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_DatabaseWantToWorkWith_27
+    a cr:Field ;
+    sc:name "DatabaseWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_DatabaseAdmired_28
+    a cr:Field ;
+    sc:name "DatabaseAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_PlatformHaveWorkedWith_29
+    a cr:Field ;
+    sc:name "PlatformHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_PlatformWantToWorkWith_30
+    a cr:Field ;
+    sc:name "PlatformWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_PlatformAdmired_31
+    a cr:Field ;
+    sc:name "PlatformAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_WebframeHaveWorkedWith_32
+    a cr:Field ;
+    sc:name "WebframeHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_WebframeWantToWorkWith_33
+    a cr:Field ;
+    sc:name "WebframeWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_WebframeAdmired_34
+    a cr:Field ;
+    sc:name "WebframeAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_EmbeddedHaveWorkedWith_35
+    a cr:Field ;
+    sc:name "EmbeddedHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_EmbeddedWantToWorkWith_36
+    a cr:Field ;
+    sc:name "EmbeddedWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_EmbeddedAdmired_37
+    a cr:Field ;
+    sc:name "EmbeddedAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_MiscTechHaveWorkedWith_38
+    a cr:Field ;
+    sc:name "MiscTechHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_MiscTechWantToWorkWith_39
+    a cr:Field ;
+    sc:name "MiscTechWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_MiscTechAdmired_40
+    a cr:Field ;
+    sc:name "MiscTechAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ToolsTechHaveWorkedWith_41
+    a cr:Field ;
+    sc:name "ToolsTechHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ToolsTechWantToWorkWith_42
+    a cr:Field ;
+    sc:name "ToolsTechWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ToolsTechAdmired_43
+    a cr:Field ;
+    sc:name "ToolsTechAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWCollabToolsHaveWorkedWith_44
+    a cr:Field ;
+    sc:name "NEWCollabToolsHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWCollabToolsWantToWorkWith_45
+    a cr:Field ;
+    sc:name "NEWCollabToolsWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWCollabToolsAdmired_46
+    a cr:Field ;
+    sc:name "NEWCollabToolsAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OpSysPersonal_use_47
+    a cr:Field ;
+    sc:name "OpSysPersonal use" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OpSysProfessional_use_48
+    a cr:Field ;
+    sc:name "OpSysProfessional use" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackAsyncHaveWorkedWith_49
+    a cr:Field ;
+    sc:name "OfficeStackAsyncHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackAsyncWantToWorkWith_50
+    a cr:Field ;
+    sc:name "OfficeStackAsyncWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackAsyncAdmired_51
+    a cr:Field ;
+    sc:name "OfficeStackAsyncAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackSyncHaveWorkedWith_52
+    a cr:Field ;
+    sc:name "OfficeStackSyncHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackSyncWantToWorkWith_53
+    a cr:Field ;
+    sc:name "OfficeStackSyncWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_OfficeStackSyncAdmired_54
+    a cr:Field ;
+    sc:name "OfficeStackSyncAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISearchDevHaveWorkedWith_55
+    a cr:Field ;
+    sc:name "AISearchDevHaveWorkedWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISearchDevWantToWorkWith_56
+    a cr:Field ;
+    sc:name "AISearchDevWantToWorkWith" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISearchDevAdmired_57
+    a cr:Field ;
+    sc:name "AISearchDevAdmired" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_NEWSOSites_58
+    a cr:Field ;
+    sc:name "NEWSOSites" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOVisitFreq_59
+    a cr:Field ;
+    sc:name "SOVisitFreq" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOAccount_60
+    a cr:Field ;
+    sc:name "SOAccount" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOPartFreq_61
+    a cr:Field ;
+    sc:name "SOPartFreq" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOHow_62
+    a cr:Field ;
+    sc:name "SOHow" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SOComm_63
+    a cr:Field ;
+    sc:name "SOComm" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISelect_64
+    a cr:Field ;
+    sc:name "AISelect" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AISent_65
+    a cr:Field ;
+    sc:name "AISent" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIBen_66
+    a cr:Field ;
+    sc:name "AIBen" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIAcc_67
+    a cr:Field ;
+    sc:name "AIAcc" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIComplex_68
+    a cr:Field ;
+    sc:name "AIComplex" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIToolCurrently_Using_69
+    a cr:Field ;
+    sc:name "AIToolCurrently Using" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIToolInterested_in_Using_70
+    a cr:Field ;
+    sc:name "AIToolInterested in Using" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIToolNot_interested_in_Using_71
+    a cr:Field ;
+    sc:name "AIToolNot interested in Using" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextMuch_more_integrated_72
+    a cr:Field ;
+    sc:name "AINextMuch more integrated" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextNo_change_73
+    a cr:Field ;
+    sc:name "AINextNo change" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextMore_integrated_74
+    a cr:Field ;
+    sc:name "AINextMore integrated" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextLess_integrated_75
+    a cr:Field ;
+    sc:name "AINextLess integrated" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AINextMuch_less_integrated_76
+    a cr:Field ;
+    sc:name "AINextMuch less integrated" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIThreat_77
+    a cr:Field ;
+    sc:name "AIThreat" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIEthics_78
+    a cr:Field ;
+    sc:name "AIEthics" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_AIChallenges_79
+    a cr:Field ;
+    sc:name "AIChallenges" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_TBranch_80
+    a cr:Field ;
+    sc:name "TBranch" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ICorPM_81
+    a cr:Field ;
+    sc:name "ICorPM" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_WorkExp_82
+    a cr:Field ;
+    sc:name "WorkExp" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_1_83
+    a cr:Field ;
+    sc:name "Knowledge_1" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_2_84
+    a cr:Field ;
+    sc:name "Knowledge_2" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_3_85
+    a cr:Field ;
+    sc:name "Knowledge_3" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_4_86
+    a cr:Field ;
+    sc:name "Knowledge_4" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_5_87
+    a cr:Field ;
+    sc:name "Knowledge_5" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_6_88
+    a cr:Field ;
+    sc:name "Knowledge_6" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_7_89
+    a cr:Field ;
+    sc:name "Knowledge_7" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_8_90
+    a cr:Field ;
+    sc:name "Knowledge_8" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Knowledge_9_91
+    a cr:Field ;
+    sc:name "Knowledge_9" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frequency_1_92
+    a cr:Field ;
+    sc:name "Frequency_1" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frequency_2_93
+    a cr:Field ;
+    sc:name "Frequency_2" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frequency_3_94
+    a cr:Field ;
+    sc:name "Frequency_3" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_TimeSearching_95
+    a cr:Field ;
+    sc:name "TimeSearching" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_TimeAnswering_96
+    a cr:Field ;
+    sc:name "TimeAnswering" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Frustration_97
+    a cr:Field ;
+    sc:name "Frustration" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ProfessionalTech_98
+    a cr:Field ;
+    sc:name "ProfessionalTech" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ProfessionalCloud_99
+    a cr:Field ;
+    sc:name "ProfessionalCloud" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ProfessionalQuestion_100
+    a cr:Field ;
+    sc:name "ProfessionalQuestion" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_Industry_101
+    a cr:Field ;
+    sc:name "Industry" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_1_102
+    a cr:Field ;
+    sc:name "JobSatPoints_1" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_4_103
+    a cr:Field ;
+    sc:name "JobSatPoints_4" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_5_104
+    a cr:Field ;
+    sc:name "JobSatPoints_5" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_6_105
+    a cr:Field ;
+    sc:name "JobSatPoints_6" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_7_106
+    a cr:Field ;
+    sc:name "JobSatPoints_7" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_8_107
+    a cr:Field ;
+    sc:name "JobSatPoints_8" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_9_108
+    a cr:Field ;
+    sc:name "JobSatPoints_9" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_10_109
+    a cr:Field ;
+    sc:name "JobSatPoints_10" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSatPoints_11_110
+    a cr:Field ;
+    sc:name "JobSatPoints_11" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SurveyLength_111
+    a cr:Field ;
+    sc:name "SurveyLength" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_SurveyEase_112
+    a cr:Field ;
+    sc:name "SurveyEase" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_ConvertedCompYearly_113
+    a cr:Field ;
+    sc:name "ConvertedCompYearly" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_field_JobSat_114
+    a cr:Field ;
+    sc:name "JobSat" .
+
+res:exec_a99fccb3655d_surveyResultsCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a99fccb3655d_surveyResultsCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "65437"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a99fccb3655d_data_collection .
+
