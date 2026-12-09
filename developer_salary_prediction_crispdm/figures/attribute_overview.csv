@@ -1,0 +1,19 @@
+,scale,unit,pandas_dtype,multi_select,distinct,meaning
+ConvertedCompYearly,ratio (target),USD/year,float64,False,6113,"total yearly compensation before taxes, converted to USD"
+Country,nominal,-,object,False,185,country of residence
+Age,ordinal (bands),years,object,False,8,"age band, e.g. '25-34 years old'"
+EdLevel,ordinal,-,object,False,8,highest completed formal education
+YearsCode,"ratio, stored as text",years,object,False,52,years since first learning to code
+YearsCodePro,"ratio, stored as text",years,object,False,52,years of professional coding
+WorkExp,ratio,years,float64,False,51,years of working experience
+DevType,nominal,-,object,False,34,main developer role
+OrgSize,ordinal,employees,object,False,10,size of the employing organisation
+RemoteWork,nominal,-,object,False,3,"remote, hybrid or in-person work"
+Employment,nominal,-,object,True,110,employment status
+MainBranch,nominal,-,object,False,5,"relation to programming (professional, learner, hobbyist, ...)"
+Industry,nominal,-,object,False,15,industry of the employer
+ICorPM,nominal,-,object,False,2,individual contributor or people manager
+LanguageHaveWorkedWith,nominal set,-,object,True,23864,programming languages used in the past year
+DatabaseHaveWorkedWith,nominal set,-,object,True,9050,databases used in the past year
+PlatformHaveWorkedWith,nominal set,-,object,True,5467,cloud platforms used in the past year
+JobSat,ordinal,points (0-10),float64,False,11,job satisfaction

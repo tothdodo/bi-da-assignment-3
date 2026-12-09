@@ -1,0 +1,196 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr77/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "Developer Salary Prediction"@en ;
+    beam:hasBusinessObjective res:provideFairSalaryBenchmarks ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "77" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:accuracyOf70OrHigherInSalaryPrediction a beam:SuccessCriteria ;
+    rdfs:label "Accuracy of 70% or higher in salary prediction"@en ;
+    beam:evaluationMetric res:salaryPredictionAccuracy ;
+    rdfs:comment "On the held-out test data"@en .
+
+res:atLeast80OfSurveyedRecruitersRateTheEstimateAsUseful a beam:SuccessCriteria ;
+    rdfs:label "At least 80% of surveyed recruiters rate the estimate as useful"@en ;
+    beam:evaluationMetric res:recruiterUsefulnessRating ;
+    rdfs:comment "Measured in the yearly survey"@en .
+
+res:atLeast90OfRespondentsComeFromCountriesWith100OrMoreSalaryAnswers a beam:SuccessCriteria ;
+    rdfs:label "At least 90% of respondents come from countries with 100 or more salary answers"@en ;
+    beam:evaluationMetric res:wellRepresentedCountryShare ;
+    rdfs:comment "Most of the training data comes from countries the model has enough examples of."@en .
+
+res:atLeast95OfReportedSalariesArePlausible a beam:SuccessCriteria ;
+    rdfs:label "At least 95% of reported salaries are plausible"@en ;
+    beam:evaluationMetric res:plausibleSalaryShare ;
+    rdfs:comment "The large majority of reported salaries lie in a plausible range, so removing the rest leaves enough training data"@en .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Developer Salary Benchmark"@en ;
+    beam:description "DevPay, a European job platform for software developers, wants to show job seekers and recruiters an estimated fair yearly salary for a given profile (country, experience, role, technologies, education, organization size, work type, languages), learned from the Stack Overflow Developer Survey 2024."@en ;
+    beam:hasData res:rawSurveyData,
+        res:surveyResultsCSV,
+        res:testData,
+        res:testFeatureData,
+        res:trainingData,
+        res:trainingFeatureData ;
+    beam:hasProcess res:dataIngestion,
+        res:dataProcessing,
+        res:featureEngineering ;
+    beam:hasTechnicalObjective res:predictYearlyDeveloperSalary ;
+    beam:hasTechnicalRisk res:implausibleSelfReportedSalaries,
+        res:underRepresentedCountries ;
+    beam:profileMetric beam:distinctValues,
+        beam:maximum,
+        beam:mean,
+        beam:median,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:implausibleSelfReportedSalaries a beamr:Risk ;
+    rdfs:label "Implausible self-reported salaries"@en ;
+    beam:impact "High" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:atLeast95OfReportedSalariesArePlausible ;
+    rdfs:comment "Salaries are self-reported and converted to USD. Typing errors, monthly instead of yearly answers and joke values (e.g. 1 USD or 100M USD) would distort the model. Implausible values are removed in Data Preparation."@en .
+
+res:plausibleSalaryShare a beam:EvaluationMetric ;
+    rdfs:label "Plausible Salary Share"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 95.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of respondents with a reported salary whose yearly salary lies between 1,000 and 1,000,000 USD"@en .
+
+res:predictYearlyDeveloperSalary a beam:TechnicalObjective ;
+    rdfs:label "Predict yearly developer salary"@en ;
+    beam:contributesTo res:provideFairSalaryBenchmarks ;
+    beam:successCriteria res:accuracyOf70OrHigherInSalaryPrediction ;
+    rdfs:comment "Regression: predict yearly total compensation ( converted to USD) from survey answers about country, experience, developer type, education, organization size, work mode and languages."@en .
+
+res:recruiterUsefulnessRating a beam:EvaluationMetric ;
+    rdfs:label "Recruiter Usefulness Rating"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 80.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of satisfied recruiters"@en .
+
+res:salaryPredictionAccuracy a beam:EvaluationMetric ;
+    rdfs:label "Salary Prediction Accuracy"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 70.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of predictions within 25%"@en .
+
+res:underRepresentedCountries a beamr:Risk ;
+    rdfs:label "Under-represented countries"@en ;
+    beam:impact "High" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:atLeast90OfRespondentsComeFromCountriesWith100OrMoreSalaryAnswers ;
+    rdfs:comment "The survey over-represents engaged Stack Overflow users and a few large countries (e.g. USA, Germany, India). Countries with few salary answers give the model too little data, so their estimates may be unreliable or biased. Respondents without a reported salary are excluded, which can make this worse."@en .
+
+res:wellRepresentedCountryShare a beam:EvaluationMetric ;
+    rdfs:label "Well-Represented Country Share"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 90.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of respondents with a reported salary who live in a country with at least 100 salary answers."@en .
+
+res:provideFairSalaryBenchmarks a beam:BusinessObjective ;
+    rdfs:label "Provide fair salary benchmarks"@en ;
+    beam:successCriteria res:atLeast80OfSurveyedRecruitersRateTheEstimateAsUseful ;
+    rdfs:comment "Help job seekers and recruiters agree on fair, market-based salaries, to reduce failed negotiations and the time spent researching salaries."@en .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12511262" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "12450785" ;
+    bi:studentRole bi:StudentB .
+
+res:surveyResultsCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "Survey Results CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "65,437 responses from 185 countries, collected May–June 2024; salaries converted to USD by Stack Overflow."@en ;
+    sc:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
+    sc:name "stack_overflow_survey_2024"@en ;
+    sc:url <https://github.com/StackExchange/Survey/raw/refs/heads/main/packages/archive/2024/results.csv> .
+
+res:testFeatureData a beam:Data ;
+    rdfs:label "Test Feature Data"@en ;
+    beam:producedBy res:featureEngineering .
+
+res:trainingFeatureData a beam:Data ;
+    rdfs:label "Training Feature Data"@en ;
+    beam:producedBy res:featureEngineering .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawSurveyData ;
+    beam:use res:surveyResultsCSV .
+
+res:rawSurveyData a beam:Data ;
+    rdfs:label "Raw Survey Data"@en ;
+    beam:producedBy res:dataIngestion ;
+    beam:usedBy res:dataProcessing .
+
+res:testData a beam:Data ;
+    rdfs:label "Test Data"@en ;
+    beam:producedBy res:dataProcessing ;
+    beam:usedBy res:featureEngineering .
+
+res:trainingData a beam:Data ;
+    rdfs:label "Training Data"@en ;
+    beam:producedBy res:dataProcessing ;
+    beam:usedBy res:featureEngineering .
+
+res:dataProcessing a beam:Transform ;
+    rdfs:label "Data Processing"@en ;
+    beam:produce res:testData,
+        res:trainingData ;
+    beam:use res:rawSurveyData .
+
+res:featureEngineering a beam:Engineer ;
+    rdfs:label "Feature Engineering"@en ;
+    beam:produce res:testFeatureData,
+        res:trainingFeatureData ;
+    beam:use res:testData,
+        res:trainingData .
+
+# ====== BEGIN notebook bindings (managed by project2nb.py) ======
+# Stakeholder code written back from the notebook by project2nb.py to-ttl.
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sc: <https://schema.org/> .
+
+res:dataIngestion_code a sc:SoftwareSourceCode, prov:Plan ;
+    bi:implements res:dataIngestion ;
+    bi:cellRole "process" ;
+    sc:text "import pandas as pd, matplotlib.pyplot as plt\ns.associatedWith(STAKEHOLDER.student_a)\ns.add(\"sc:codeRepository\", Iri(\"https://github.com/tothdodo/bi-da-assignment-3\"))\ns.add(\"sc:license\", Iri(\"https://opensource.org/license/mit\"))\n\nraw_survey_data = pd.read_csv(survey_results_csv, low_memory=False)\ndf = raw_survey_data\nsal = df[\"ConvertedCompYearly\"]\n# Optional: s.note(\"why this step is done this way\") adds your remark to the trace\n# Optional: s.associatedWith(\"res:student_a\") records who did this run" .
+
+res:initialDataCollection_code a sc:SoftwareSourceCode, prov:Plan ;
+    bi:implements res:initialDataCollection ;
+    bi:cellRole "data_collection" ;
+    sc:text "pass\ns.associatedWith(STAKEHOLDER.student_a)\ns.note(\"Stack Overflow Developer Survey 2024, fielded 19 May - 20 June 2024; 65,437 qualified responses \"\n       \"from 185 countries. Recruited mainly via Stack Overflow's own channels (self-selection). \"\n       \"Salaries self-reported and converted to USD by Stack Overflow at the 11 June 2024 rate.\")\ns.note(\"Same data as the Kaggle copy registered in the TUWEL Wiki; taken from Stack Overflow's \"\n   \"official archive on GitHub to use the original source.\")" .
+
+# ====== END notebook bindings ======

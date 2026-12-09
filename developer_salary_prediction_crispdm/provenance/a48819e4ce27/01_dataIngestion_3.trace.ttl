@@ -1,0 +1,2703 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr77/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_a48819e4ce27_01_dataIngestion_3
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion"@en ;
+    pplan:correspondsToStep res:dataIngestion ;
+    prov:startedAtTime "2026-12-09T01:26:11+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-09T01:26:15+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "4.03125"^^xsd:decimal ;
+    prov:used res:exec_a48819e4ce27_surveyResultsCSV_file ;
+    prov:wasAssociatedWith res:student_a, res:exec_a48819e4ce27_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en ;
+    sc:codeRepository <https://github.com/tothdodo/bi-da-assignment-3> ;
+    sc:license <https://opensource.org/license/mit> .
+
+res:exec_a48819e4ce27_rawSurveyData_3
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:rawSurveyData ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 ;
+    prov:wasDerivedFrom res:exec_a48819e4ce27_surveyResultsCSV_file ;
+    prov:generatedAtTime "2026-12-09T01:26:15+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_a48819e4ce27_rawSurveyData_3_records ;
+    sc:sha256 "a73801ad3abb188fa4865e45805b9de3bfa5c12e057b2833444425ed39177965" .
+
+res:exec_a48819e4ce27_rawSurveyData_3_records
+    a cr:RecordSet ;
+    cr:field res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId, res:exec_a48819e4ce27_rawSurveyData_3_field_MainBranch, res:exec_a48819e4ce27_rawSurveyData_3_field_Age, res:exec_a48819e4ce27_rawSurveyData_3_field_Employment, res:exec_a48819e4ce27_rawSurveyData_3_field_RemoteWork, res:exec_a48819e4ce27_rawSurveyData_3_field_Check, res:exec_a48819e4ce27_rawSurveyData_3_field_CodingActivities, res:exec_a48819e4ce27_rawSurveyData_3_field_EdLevel, res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCode, res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCodeOnline, res:exec_a48819e4ce27_rawSurveyData_3_field_TechDoc, res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCode, res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCodePro, res:exec_a48819e4ce27_rawSurveyData_3_field_DevType, res:exec_a48819e4ce27_rawSurveyData_3_field_OrgSize, res:exec_a48819e4ce27_rawSurveyData_3_field_PurchaseInfluence, res:exec_a48819e4ce27_rawSurveyData_3_field_BuyNewTool, res:exec_a48819e4ce27_rawSurveyData_3_field_BuildvsBuy, res:exec_a48819e4ce27_rawSurveyData_3_field_TechEndorse, res:exec_a48819e4ce27_rawSurveyData_3_field_Country, res:exec_a48819e4ce27_rawSurveyData_3_field_Currency, res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal, res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysPersonal_use, res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysProfessional_use, res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevHaveWorkedWith, res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevWantToWorkWith, res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevAdmired, res:exec_a48819e4ce27_rawSurveyData_3_field_NEWSOSites, res:exec_a48819e4ce27_rawSurveyData_3_field_SOVisitFreq, res:exec_a48819e4ce27_rawSurveyData_3_field_SOAccount, res:exec_a48819e4ce27_rawSurveyData_3_field_SOPartFreq, res:exec_a48819e4ce27_rawSurveyData_3_field_SOHow, res:exec_a48819e4ce27_rawSurveyData_3_field_SOComm, res:exec_a48819e4ce27_rawSurveyData_3_field_AISelect, res:exec_a48819e4ce27_rawSurveyData_3_field_AISent, res:exec_a48819e4ce27_rawSurveyData_3_field_AIBen, res:exec_a48819e4ce27_rawSurveyData_3_field_AIAcc, res:exec_a48819e4ce27_rawSurveyData_3_field_AIComplex, res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolCurrently_Using, res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolInterested_in_Using, res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolNot_interested_in_Using, res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_more_integrated, res:exec_a48819e4ce27_rawSurveyData_3_field_AINextNo_change, res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMore_integrated, res:exec_a48819e4ce27_rawSurveyData_3_field_AINextLess_integrated, res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_less_integrated, res:exec_a48819e4ce27_rawSurveyData_3_field_AIThreat, res:exec_a48819e4ce27_rawSurveyData_3_field_AIEthics, res:exec_a48819e4ce27_rawSurveyData_3_field_AIChallenges, res:exec_a48819e4ce27_rawSurveyData_3_field_TBranch, res:exec_a48819e4ce27_rawSurveyData_3_field_ICorPM, res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_1, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_2, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_3, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_4, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_5, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_6, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_7, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_8, res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_9, res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_1, res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_2, res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_3, res:exec_a48819e4ce27_rawSurveyData_3_field_TimeSearching, res:exec_a48819e4ce27_rawSurveyData_3_field_TimeAnswering, res:exec_a48819e4ce27_rawSurveyData_3_field_Frustration, res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalTech, res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalCloud, res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalQuestion, res:exec_a48819e4ce27_rawSurveyData_3_field_Industry, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11, res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyLength, res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyEase, res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly, res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat .
+
+res:exec_a48819e4ce27_rawSurveyData_3_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "65437"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId
+    a cr:Field ;
+    sc:name "ResponseId" ;
+    cr:dataType sc:Integer .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "65437"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "65437"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "32719.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "32719.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ResponseId ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "18890.179119496635"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MainBranch
+    a cr:Field ;
+    sc:name "MainBranch" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MainBranch_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MainBranch ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MainBranch_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MainBranch ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Age
+    a cr:Field ;
+    sc:name "Age" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Employment
+    a cr:Field ;
+    sc:name "Employment" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Employment_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Employment ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Employment_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Employment ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "110"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_RemoteWork
+    a cr:Field ;
+    sc:name "RemoteWork" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_RemoteWork_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_RemoteWork ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "10631"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_RemoteWork_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_RemoteWork ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Check
+    a cr:Field ;
+    sc:name "Check" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Check_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Check ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Check_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Check ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CodingActivities
+    a cr:Field ;
+    sc:name "CodingActivities" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CodingActivities_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CodingActivities ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "10971"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CodingActivities_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CodingActivities ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "118"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EdLevel
+    a cr:Field ;
+    sc:name "EdLevel" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EdLevel_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EdLevel ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4653"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EdLevel_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EdLevel ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCode
+    a cr:Field ;
+    sc:name "LearnCode" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCode_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCode ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4949"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCode_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCode ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "418"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCodeOnline
+    a cr:Field ;
+    sc:name "LearnCodeOnline" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCodeOnline_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCodeOnline ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "16200"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCodeOnline_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LearnCodeOnline ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "10853"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TechDoc
+    a cr:Field ;
+    sc:name "TechDoc" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TechDoc_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TechDoc ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24540"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TechDoc_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TechDoc ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "113"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCode
+    a cr:Field ;
+    sc:name "YearsCode" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCode_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCode ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5568"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCode_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCode ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCodePro
+    a cr:Field ;
+    sc:name "YearsCodePro" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCodePro_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "13827"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCodePro_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DevType
+    a cr:Field ;
+    sc:name "DevType" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DevType_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DevType ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5992"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DevType_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DevType ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "34"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OrgSize
+    a cr:Field ;
+    sc:name "OrgSize" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OrgSize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OrgSize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "17957"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OrgSize_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OrgSize ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "10"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PurchaseInfluence
+    a cr:Field ;
+    sc:name "PurchaseInfluence" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PurchaseInfluence_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PurchaseInfluence ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "18031"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PurchaseInfluence_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PurchaseInfluence ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_BuyNewTool
+    a cr:Field ;
+    sc:name "BuyNewTool" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_BuyNewTool_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_BuyNewTool ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20256"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_BuyNewTool_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_BuyNewTool ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "215"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_BuildvsBuy
+    a cr:Field ;
+    sc:name "BuildvsBuy" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_BuildvsBuy_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_BuildvsBuy ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "22079"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_BuildvsBuy_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_BuildvsBuy ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TechEndorse
+    a cr:Field ;
+    sc:name "TechEndorse" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TechEndorse_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TechEndorse ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "21769"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TechEndorse_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TechEndorse ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "386"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Country
+    a cr:Field ;
+    sc:name "Country" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Country_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Country ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6507"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Country_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Country ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "185"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Currency
+    a cr:Field ;
+    sc:name "Currency" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Currency_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Currency ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "18753"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Currency_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Currency ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "142"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal
+    a cr:Field ;
+    sc:name "CompTotal" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "31697"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3337"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "29638411381149976000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "110000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_CompTotal ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "5444117135142298000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageHaveWorkedWith
+    a cr:Field ;
+    sc:name "LanguageHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5692"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "23864"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageWantToWorkWith
+    a cr:Field ;
+    sc:name "LanguageWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "9685"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "22769"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageAdmired
+    a cr:Field ;
+    sc:name "LanguageAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "14565"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_LanguageAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12335"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseHaveWorkedWith
+    a cr:Field ;
+    sc:name "DatabaseHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "15183"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "9050"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseWantToWorkWith
+    a cr:Field ;
+    sc:name "DatabaseWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "22879"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8478"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseAdmired
+    a cr:Field ;
+    sc:name "DatabaseAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "26880"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_DatabaseAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4051"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformHaveWorkedWith
+    a cr:Field ;
+    sc:name "PlatformHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "23071"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5467"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformWantToWorkWith
+    a cr:Field ;
+    sc:name "PlatformWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "30905"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4784"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformAdmired
+    a cr:Field ;
+    sc:name "PlatformAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "34060"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_PlatformAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2556"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeHaveWorkedWith
+    a cr:Field ;
+    sc:name "WebframeHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20276"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12235"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeWantToWorkWith
+    a cr:Field ;
+    sc:name "WebframeWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "26902"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11654"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeAdmired
+    a cr:Field ;
+    sc:name "WebframeAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "30494"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WebframeAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5460"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedHaveWorkedWith
+    a cr:Field ;
+    sc:name "EmbeddedHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "43223"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1630"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedWantToWorkWith
+    a cr:Field ;
+    sc:name "EmbeddedWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "47837"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1471"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedAdmired
+    a cr:Field ;
+    sc:name "EmbeddedAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "48704"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_EmbeddedAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1053"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechHaveWorkedWith
+    a cr:Field ;
+    sc:name "MiscTechHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "25994"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "9288"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechWantToWorkWith
+    a cr:Field ;
+    sc:name "MiscTechWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "32473"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "10263"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechAdmired
+    a cr:Field ;
+    sc:name "MiscTechAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35841"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_MiscTechAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4917"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechHaveWorkedWith
+    a cr:Field ;
+    sc:name "ToolsTechHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "12955"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "19883"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechWantToWorkWith
+    a cr:Field ;
+    sc:name "ToolsTechWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "19353"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "16549"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechAdmired
+    a cr:Field ;
+    sc:name "ToolsTechAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "21440"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ToolsTechAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11804"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsHaveWorkedWith
+    a cr:Field ;
+    sc:name "NEWCollabToolsHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "7845"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "14168"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsWantToWorkWith
+    a cr:Field ;
+    sc:name "NEWCollabToolsWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "13350"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "9751"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsAdmired
+    a cr:Field ;
+    sc:name "NEWCollabToolsAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "14726"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWCollabToolsAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7545"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysPersonal_use
+    a cr:Field ;
+    sc:name "OpSysPersonal use" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysPersonal_use_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysPersonal_use ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "7263"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysPersonal_use_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysPersonal_use ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2488"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysProfessional_use
+    a cr:Field ;
+    sc:name "OpSysProfessional use" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysProfessional_use_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysProfessional_use ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "12464"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysProfessional_use_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OpSysProfessional_use ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2032"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncHaveWorkedWith
+    a cr:Field ;
+    sc:name "OfficeStackAsyncHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "17344"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6014"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncWantToWorkWith
+    a cr:Field ;
+    sc:name "OfficeStackAsyncWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "26471"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3801"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncAdmired
+    a cr:Field ;
+    sc:name "OfficeStackAsyncAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "28233"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackAsyncAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2661"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncHaveWorkedWith
+    a cr:Field ;
+    sc:name "OfficeStackSyncHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "9892"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5049"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncWantToWorkWith
+    a cr:Field ;
+    sc:name "OfficeStackSyncWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "18726"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3205"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncAdmired
+    a cr:Field ;
+    sc:name "OfficeStackSyncAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20725"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_OfficeStackSyncAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2555"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevHaveWorkedWith
+    a cr:Field ;
+    sc:name "AISearchDevHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20984"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2663"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevWantToWorkWith
+    a cr:Field ;
+    sc:name "AISearchDevWantToWorkWith" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevWantToWorkWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevWantToWorkWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "28736"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevWantToWorkWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevWantToWorkWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2361"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevAdmired
+    a cr:Field ;
+    sc:name "AISearchDevAdmired" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevAdmired_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevAdmired ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "29894"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevAdmired_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISearchDevAdmired ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1488"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWSOSites
+    a cr:Field ;
+    sc:name "NEWSOSites" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWSOSites_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWSOSites ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5151"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_NEWSOSites_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_NEWSOSites ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOVisitFreq
+    a cr:Field ;
+    sc:name "SOVisitFreq" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOVisitFreq_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOVisitFreq ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5901"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOVisitFreq_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOVisitFreq ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOAccount
+    a cr:Field ;
+    sc:name "SOAccount" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOAccount_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOAccount ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5877"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOAccount_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOAccount ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOPartFreq
+    a cr:Field ;
+    sc:name "SOPartFreq" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOPartFreq_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOPartFreq ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20200"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOPartFreq_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOPartFreq ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOHow
+    a cr:Field ;
+    sc:name "SOHow" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOHow_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOHow ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6475"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOHow_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOHow ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "111"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOComm
+    a cr:Field ;
+    sc:name "SOComm" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOComm_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOComm ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6274"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SOComm_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SOComm ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISelect
+    a cr:Field ;
+    sc:name "AISelect" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISelect_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISelect ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4530"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISelect_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISelect ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISent
+    a cr:Field ;
+    sc:name "AISent" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISent_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISent ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "19564"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AISent_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AISent ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIBen
+    a cr:Field ;
+    sc:name "AIBen" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIBen_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIBen ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "28543"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIBen_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIBen ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "113"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIAcc
+    a cr:Field ;
+    sc:name "AIAcc" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIAcc_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIAcc ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "28135"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIAcc_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIAcc ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIComplex
+    a cr:Field ;
+    sc:name "AIComplex" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIComplex_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIComplex ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "28416"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIComplex_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIComplex ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolCurrently_Using
+    a cr:Field ;
+    sc:name "AIToolCurrently Using" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolCurrently_Using_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolCurrently_Using ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "30365"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolCurrently_Using_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolCurrently_Using ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1310"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolInterested_in_Using
+    a cr:Field ;
+    sc:name "AIToolInterested in Using" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolInterested_in_Using_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolInterested_in_Using ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "34746"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolInterested_in_Using_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolInterested_in_Using ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1949"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolNot_interested_in_Using
+    a cr:Field ;
+    sc:name "AIToolNot interested in Using" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolNot_interested_in_Using_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolNot_interested_in_Using ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "41023"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolNot_interested_in_Using_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIToolNot_interested_in_Using ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1531"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_more_integrated
+    a cr:Field ;
+    sc:name "AINextMuch more integrated" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_more_integrated_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_more_integrated ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "51999"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_more_integrated_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_more_integrated ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "700"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextNo_change
+    a cr:Field ;
+    sc:name "AINextNo change" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextNo_change_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextNo_change ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "52939"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextNo_change_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextNo_change ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "539"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMore_integrated
+    a cr:Field ;
+    sc:name "AINextMore integrated" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMore_integrated_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMore_integrated ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "41009"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMore_integrated_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMore_integrated ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "884"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextLess_integrated
+    a cr:Field ;
+    sc:name "AINextLess integrated" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextLess_integrated_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextLess_integrated ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "63082"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextLess_integrated_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextLess_integrated ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "249"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_less_integrated
+    a cr:Field ;
+    sc:name "AINextMuch less integrated" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_less_integrated_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_less_integrated ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "64289"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_less_integrated_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AINextMuch_less_integrated ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "286"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIThreat
+    a cr:Field ;
+    sc:name "AIThreat" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIThreat_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIThreat ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20748"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIThreat_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIThreat ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIEthics
+    a cr:Field ;
+    sc:name "AIEthics" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIEthics_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIEthics ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "23889"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIEthics_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIEthics ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "126"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIChallenges
+    a cr:Field ;
+    sc:name "AIChallenges" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIChallenges_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIChallenges ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "27906"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_AIChallenges_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_AIChallenges ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "232"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TBranch
+    a cr:Field ;
+    sc:name "TBranch" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TBranch_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TBranch ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "20960"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TBranch_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TBranch ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ICorPM
+    a cr:Field ;
+    sc:name "ICorPM" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ICorPM_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ICorPM ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35636"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ICorPM_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ICorPM ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp
+    a cr:Field ;
+    sc:name "WorkExp" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35779"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "51"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "50.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "11.46695663901814"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_WorkExp ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.168708536230723"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_1
+    a cr:Field ;
+    sc:name "Knowledge_1" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_1_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_1 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36773"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_1_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_1 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_2
+    a cr:Field ;
+    sc:name "Knowledge_2" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_2_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_2 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37416"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_2_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_2 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_3
+    a cr:Field ;
+    sc:name "Knowledge_3" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_3_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_3 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37342"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_3_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_3 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_4
+    a cr:Field ;
+    sc:name "Knowledge_4" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_4_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_4 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37407"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_4_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_4 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_5
+    a cr:Field ;
+    sc:name "Knowledge_5" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_5_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_5 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37557"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_5_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_5 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_6
+    a cr:Field ;
+    sc:name "Knowledge_6" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_6_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_6 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37573"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_6_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_6 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_7
+    a cr:Field ;
+    sc:name "Knowledge_7" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_7_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_7 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37659"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_7_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_7 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_8
+    a cr:Field ;
+    sc:name "Knowledge_8" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_8_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_8 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37679"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_8_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_8 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_9
+    a cr:Field ;
+    sc:name "Knowledge_9" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_9_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_9 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37802"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_9_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Knowledge_9 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_1
+    a cr:Field ;
+    sc:name "Frequency_1" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_1_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_1 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37068"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_1_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_1 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_2
+    a cr:Field ;
+    sc:name "Frequency_2" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_2_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_2 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37073"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_2_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_2 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_3
+    a cr:Field ;
+    sc:name "Frequency_3" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_3_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_3 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37727"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_3_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frequency_3 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TimeSearching
+    a cr:Field ;
+    sc:name "TimeSearching" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TimeSearching_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TimeSearching ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36526"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TimeSearching_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TimeSearching ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TimeAnswering
+    a cr:Field ;
+    sc:name "TimeAnswering" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TimeAnswering_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TimeAnswering ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36593"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_TimeAnswering_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_TimeAnswering ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frustration
+    a cr:Field ;
+    sc:name "Frustration" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frustration_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frustration ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37186"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Frustration_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Frustration ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "954"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalTech
+    a cr:Field ;
+    sc:name "ProfessionalTech" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalTech_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalTech ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "37673"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalTech_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalTech ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "514"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalCloud
+    a cr:Field ;
+    sc:name "ProfessionalCloud" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalCloud_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalCloud ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36946"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalCloud_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalCloud ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalQuestion
+    a cr:Field ;
+    sc:name "ProfessionalQuestion" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalQuestion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalQuestion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36630"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalQuestion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ProfessionalQuestion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "9"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Industry
+    a cr:Field ;
+    sc:name "Industry" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Industry_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Industry ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36579"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_Industry_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_Industry ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1
+    a cr:Field ;
+    sc:name "JobSatPoints_1" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36113"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "91"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "18.5810939844496"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "10.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_1 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "25.966221433036747"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4
+    a cr:Field ;
+    sc:name "JobSatPoints_4" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36044"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "72"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7.5221396250808015"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_4 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "18.4226606066425"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5
+    a cr:Field ;
+    sc:name "JobSatPoints_5" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36026"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "78"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.06085733229064"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_5 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "21.833835797238827"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6
+    a cr:Field ;
+    sc:name "JobSatPoints_6" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35987"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "93"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "24.34323191850594"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "20.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_6 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "27.089360064172926"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7
+    a cr:Field ;
+    sc:name "JobSatPoints_7" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35989"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "91"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "22.965220218690572"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "15.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_7 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "27.017739704893852"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8
+    a cr:Field ;
+    sc:name "JobSatPoints_8" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35981"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "89"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "20.278165059750137"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "10.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_8 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "26.108110241474208"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9
+    a cr:Field ;
+    sc:name "JobSatPoints_9" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35981"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "85"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "16.169432373709938"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "5.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_9 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "24.845032218429335"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10
+    a cr:Field ;
+    sc:name "JobSatPoints_10" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35987"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "75"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.955713073005093"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_10 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "22.906262626388866"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11
+    a cr:Field ;
+    sc:name "JobSatPoints_11" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "35992"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "79"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "100.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "9.95394803871625"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSatPoints_11 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "21.77565160066377"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyLength
+    a cr:Field ;
+    sc:name "SurveyLength" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyLength_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyLength ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "9255"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyLength_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyLength ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyEase
+    a cr:Field ;
+    sc:name "SurveyEase" ;
+    cr:dataType sc:Text .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyEase_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyEase ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "9199"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyEase_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_SurveyEase ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly
+    a cr:Field ;
+    sc:name "ConvertedCompYearly" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "42002"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "6113"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "16256603.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "86155.28726264134"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "65000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "186756.97308629757"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat
+    a cr:Field ;
+    sc:name "JobSat" ;
+    cr:dataType sc:Float .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "36311"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "11"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "6.9350408569662845"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "7.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+
+res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_a48819e4ce27_rawSurveyData_3_field_JobSat ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "2.0882594128016483"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_a48819e4ce27_01_dataIngestion_3 .
+

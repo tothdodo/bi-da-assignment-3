@@ -1,0 +1,26 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr77/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_a48819e4ce27_01_dataIngestion
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion"@en ;
+    pplan:correspondsToStep res:dataIngestion ;
+    prov:startedAtTime "2026-12-09T01:19:21+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-09T01:19:23+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.46875"^^xsd:decimal ;
+    prov:wasAssociatedWith res:student_a, res:exec_a48819e4ce27_environment ;
+    rdfs:comment "phase: data_understanding; status: error; NameError: name 'survey_results_csv' is not defined"@en ;
+    sc:codeRepository <https://github.com/tothdodo/bi-da-assignment-3> ;
+    sc:license <https://opensource.org/license/mit> .
+
