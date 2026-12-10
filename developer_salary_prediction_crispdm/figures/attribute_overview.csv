@@ -16,4 +16,3 @@ ICorPM,nominal,-,object,False,2,individual contributor or people manager
 LanguageHaveWorkedWith,nominal set,-,object,True,23864,programming languages used in the past year
 DatabaseHaveWorkedWith,nominal set,-,object,True,9050,databases used in the past year
 PlatformHaveWorkedWith,nominal set,-,object,True,5467,cloud platforms used in the past year
-JobSat,ordinal,points (0-10),float64,False,11,job satisfaction
