@@ -1,0 +1,1034 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr77/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_ba6d27ed6404_02_dataProcessing
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Processing"@en ;
+    pplan:correspondsToStep res:dataProcessing ;
+    prov:startedAtTime "2026-12-10T15:41:46+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T15:41:46+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.171875"^^xsd:decimal ;
+    prov:used res:exec_ba6d27ed6404_rawSurveyData ;
+    prov:wasAssociatedWith res:student_b, res:exec_ba6d27ed6404_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    sc:codeRepository <https://github.com/tothdodo/bi-da-assignment-3> ;
+    sc:license <https://opensource.org/license/mit> ;
+    rdfs:comment "3a. Retry with NumPy after the SciPy import failed under Windows Application Control. Of 65437 unique IDs, 42002 lack the USD target, including 10305 with original pay. Exclude 545 below 1000 and 41 above 1000000 USD per the exported project definition, retaining 22849. This screen may exclude real extremes. Use the 16 fields from 2a. Exclude compensation inputs, preferences and usage fields. ID is an audit index only."@en ;
+    rdfs:comment "3a. Approximate open experience bands by 0.5 and 51 years. Keep 86 gaps strictly above five years for review because coding and employment histories may differ. Map residence using areas, retaining Nomadic separately. Stratify by Region with NumPy RandomState and largest-remainder training quotas, seed 42, test fraction 0.2, before fitting. Reserve one fifth for evaluation while keeping most records for later model selection. No held-out region.                              eligible  train  test\nRegion                                            \nEurope                          11927   9541  2386\nNorthern America                 5515   4412  1103\nAsia                             2892   2314   578\nLatin America and Caribbean      1354   1083   271\nOceania                           665    532   133\nAfrica                            492    394    98\nNomadic                             4      3     1"@en ;
+    rdfs:comment "3b. Complete cases would leave 11244 rows and select optional-module participants. Do not replace missing targets, clip valid high earners inside the band, or apply a logarithm now. Keep USD for the relative-error criterion. Reserve scaling and any log-target comparison for model validation."@en .
+
+res:exec_ba6d27ed6404_testData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:testData ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing ;
+    prov:wasDerivedFrom res:exec_ba6d27ed6404_rawSurveyData ;
+    prov:generatedAtTime "2026-12-10T15:41:46+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_ba6d27ed6404_testData_records ;
+    sc:sha256 "f6dfd9674855c500ccc784330bb3c107d2e4f0452d43558311d95faaf20eb4e9" .
+
+res:exec_ba6d27ed6404_testData_records
+    a cr:RecordSet ;
+    cr:field res:exec_ba6d27ed6404_testData_field_Country, res:exec_ba6d27ed6404_testData_field_Age, res:exec_ba6d27ed6404_testData_field_EdLevel, res:exec_ba6d27ed6404_testData_field_YearsCode, res:exec_ba6d27ed6404_testData_field_YearsCodePro, res:exec_ba6d27ed6404_testData_field_WorkExp, res:exec_ba6d27ed6404_testData_field_DevType, res:exec_ba6d27ed6404_testData_field_OrgSize, res:exec_ba6d27ed6404_testData_field_RemoteWork, res:exec_ba6d27ed6404_testData_field_Employment, res:exec_ba6d27ed6404_testData_field_MainBranch, res:exec_ba6d27ed6404_testData_field_Industry, res:exec_ba6d27ed6404_testData_field_ICorPM, res:exec_ba6d27ed6404_testData_field_LanguageHaveWorkedWith, res:exec_ba6d27ed6404_testData_field_DatabaseHaveWorkedWith, res:exec_ba6d27ed6404_testData_field_PlatformHaveWorkedWith, res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly, res:exec_ba6d27ed6404_testData_field_Region .
+
+res:exec_ba6d27ed6404_testData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "4570"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Country
+    a cr:Field ;
+    sc:name "Country" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_Country_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Country ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Country_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Country ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "128"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Age
+    a cr:Field ;
+    sc:name "Age" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_Age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_EdLevel
+    a cr:Field ;
+    sc:name "EdLevel" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_EdLevel_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_EdLevel ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_EdLevel_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_EdLevel ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode
+    a cr:Field ;
+    sc:name "YearsCode" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "15.252849627356422"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "12.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCode_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCode ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.8925501985591"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro
+    a cr:Field ;
+    sc:name "YearsCodePro" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "49"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.349846221441124"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "8.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_YearsCodePro_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.675794931113822"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp
+    a cr:Field ;
+    sc:name "WorkExp" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1455"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "49"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "50.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "11.131621187800963"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_WorkExp_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_WorkExp ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.820227586623462"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_DevType
+    a cr:Field ;
+    sc:name "DevType" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_DevType_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_DevType ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_DevType_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_DevType ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "34"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_OrgSize
+    a cr:Field ;
+    sc:name "OrgSize" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_OrgSize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_OrgSize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_OrgSize_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_OrgSize ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "10"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_RemoteWork
+    a cr:Field ;
+    sc:name "RemoteWork" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_RemoteWork_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_RemoteWork ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_RemoteWork_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_RemoteWork ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Employment
+    a cr:Field ;
+    sc:name "Employment" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_Employment_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Employment ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Employment_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Employment ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "32"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_MainBranch
+    a cr:Field ;
+    sc:name "MainBranch" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_MainBranch_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_MainBranch ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_MainBranch_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_MainBranch ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Industry
+    a cr:Field ;
+    sc:name "Industry" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_Industry_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Industry ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1491"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Industry_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Industry ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ICorPM
+    a cr:Field ;
+    sc:name "ICorPM" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_ICorPM_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ICorPM ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1459"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ICorPM_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ICorPM ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_LanguageHaveWorkedWith
+    a cr:Field ;
+    sc:name "LanguageHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_LanguageHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_LanguageHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "17"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_LanguageHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_LanguageHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2733"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_DatabaseHaveWorkedWith
+    a cr:Field ;
+    sc:name "DatabaseHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_DatabaseHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_DatabaseHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "586"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_DatabaseHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_DatabaseHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1420"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_PlatformHaveWorkedWith
+    a cr:Field ;
+    sc:name "PlatformHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_PlatformHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_PlatformHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1089"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_PlatformHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_PlatformHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "869"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly
+    a cr:Field ;
+    sc:name "ConvertedCompYearly" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "1992"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "900000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "84186.63588621444"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "66592.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "75608.97858243911"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Region
+    a cr:Field ;
+    sc:name "Region" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_testData_field_Region_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Region ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_testData_field_Region_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_testData_field_Region ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:trainingData ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing ;
+    prov:wasDerivedFrom res:exec_ba6d27ed6404_rawSurveyData ;
+    prov:generatedAtTime "2026-12-10T15:41:46+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_ba6d27ed6404_trainingData_records ;
+    sc:sha256 "02392187663ed361c66cadb097a6016379f9a3a56b1704bade5297bf1a27dfd2" .
+
+res:exec_ba6d27ed6404_trainingData_records
+    a cr:RecordSet ;
+    cr:field res:exec_ba6d27ed6404_trainingData_field_Country, res:exec_ba6d27ed6404_trainingData_field_Age, res:exec_ba6d27ed6404_trainingData_field_EdLevel, res:exec_ba6d27ed6404_trainingData_field_YearsCode, res:exec_ba6d27ed6404_trainingData_field_YearsCodePro, res:exec_ba6d27ed6404_trainingData_field_WorkExp, res:exec_ba6d27ed6404_trainingData_field_DevType, res:exec_ba6d27ed6404_trainingData_field_OrgSize, res:exec_ba6d27ed6404_trainingData_field_RemoteWork, res:exec_ba6d27ed6404_trainingData_field_Employment, res:exec_ba6d27ed6404_trainingData_field_MainBranch, res:exec_ba6d27ed6404_trainingData_field_Industry, res:exec_ba6d27ed6404_trainingData_field_ICorPM, res:exec_ba6d27ed6404_trainingData_field_LanguageHaveWorkedWith, res:exec_ba6d27ed6404_trainingData_field_DatabaseHaveWorkedWith, res:exec_ba6d27ed6404_trainingData_field_PlatformHaveWorkedWith, res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly, res:exec_ba6d27ed6404_trainingData_field_Region .
+
+res:exec_ba6d27ed6404_trainingData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "18279"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Country
+    a cr:Field ;
+    sc:name "Country" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_Country_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Country ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Country_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Country ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "153"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Age
+    a cr:Field ;
+    sc:name "Age" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_Age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_EdLevel
+    a cr:Field ;
+    sc:name "EdLevel" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_EdLevel_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_EdLevel ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_EdLevel_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_EdLevel ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode
+    a cr:Field ;
+    sc:name "YearsCode" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "34"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "15.21312688407783"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "12.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCode_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCode ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "9.894873329349005"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro
+    a cr:Field ;
+    sc:name "YearsCodePro" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "65"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "51.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.340370045020315"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "8.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_YearsCodePro_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_YearsCodePro ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.624607447059436"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp
+    a cr:Field ;
+    sc:name "WorkExp" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5592"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "51"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "50.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "11.2109245684559"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_WorkExp_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_WorkExp ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "8.88939855874125"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_DevType
+    a cr:Field ;
+    sc:name "DevType" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_DevType_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_DevType ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "27"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_DevType_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_DevType ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "34"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_OrgSize
+    a cr:Field ;
+    sc:name "OrgSize" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_OrgSize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_OrgSize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "16"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_OrgSize_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_OrgSize ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "10"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_RemoteWork
+    a cr:Field ;
+    sc:name "RemoteWork" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_RemoteWork_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_RemoteWork ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_RemoteWork_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_RemoteWork ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Employment
+    a cr:Field ;
+    sc:name "Employment" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_Employment_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Employment ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Employment_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Employment ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "52"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_MainBranch
+    a cr:Field ;
+    sc:name "MainBranch" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_MainBranch_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_MainBranch ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_MainBranch_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_MainBranch ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Industry
+    a cr:Field ;
+    sc:name "Industry" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_Industry_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Industry ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5722"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Industry_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Industry ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "15"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ICorPM
+    a cr:Field ;
+    sc:name "ICorPM" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_ICorPM_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ICorPM ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5581"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ICorPM_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ICorPM ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_LanguageHaveWorkedWith
+    a cr:Field ;
+    sc:name "LanguageHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_LanguageHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_LanguageHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "60"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_LanguageHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_LanguageHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8682"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_DatabaseHaveWorkedWith
+    a cr:Field ;
+    sc:name "DatabaseHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_DatabaseHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_DatabaseHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2298"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_DatabaseHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_DatabaseHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4178"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_PlatformHaveWorkedWith
+    a cr:Field ;
+    sc:name "PlatformHaveWorkedWith" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_PlatformHaveWorkedWith_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_PlatformHaveWorkedWith ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4323"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_PlatformHaveWorkedWith_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_PlatformHaveWorkedWith ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2428"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly
+    a cr:Field ;
+    sc:name "ConvertedCompYearly" ;
+    cr:dataType sc:Float .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4973"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1000000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "83584.68532195415"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "66815.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_ConvertedCompYearly ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "77079.48160363955"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Region
+    a cr:Field ;
+    sc:name "Region" ;
+    cr:dataType sc:Text .
+
+res:exec_ba6d27ed6404_trainingData_field_Region_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Region ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+
+res:exec_ba6d27ed6404_trainingData_field_Region_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_ba6d27ed6404_trainingData_field_Region ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_ba6d27ed6404_02_dataProcessing .
+

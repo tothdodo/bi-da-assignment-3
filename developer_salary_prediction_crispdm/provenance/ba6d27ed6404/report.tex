@@ -1,0 +1,873 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{Developer Salary Prediction}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12511262}\country{}}
+\author{Student B}
+\affiliation{\department{Student ID 12450785}\country{}}
+\renewcommand{\shortauthors}{Student A and Student B}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{ba6d27ed6404}. The run executed 5 notebook cells without errors. 1 of 2 metrics met their threshold: Well-Represented Country Share did not. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & Developer Salary Prediction (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12511262) and Student B (12450785), group 77 \\
+Run & \texttt{ba6d27ed6404} \\
+Execution bundle & \texttt{provenance/\allowbreak{}ba6d27ed6404/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (9,862 triples) \\
+Generated & 2026-12-10 15:41:58+01:00 \\
+Git commit & \texttt{42e882e9\allowbreak{}836d8924\allowbreak{}f977e205\allowbreak{}a50f4371\allowbreak{}ba7b0ac8} \\
+Environment & Python 3.14.2 on Windows-11-10.0.26300-SP0 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets, Data Ingestion \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Data Processing, Feature Engineering, Compile results \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Provide fair salary benchmarks}
+\begin{itemize}
+\item At least 80\% of surveyed recruiters rate the estimate as useful (measured by Recruiter Usefulness Rating): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict yearly developer salary}
+\begin{itemize}
+\item Accuracy of 70\% or higher in salary prediction (measured by Salary Prediction Accuracy): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Implausible self-reported salaries}, impact High, likelihood High
+\begin{itemize}
+\item At least 95\% of reported salaries are plausible (measured by Plausible Salary Share): \textcolor{met}{met}
+\end{itemize}
+\item \textbf{Under-represented countries}, impact High, likelihood High
+\begin{itemize}
+\item At least 90\% of respondents come from countries with 100 or more salary answers (measured by Well-Represented Country Share): \textcolor{notmet}{\textbf{not met}}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{stack\_overflow\_survey\_2024}
+65,437 responses from 185 countries, collected May–June 2024; salaries converted to USD by Stack Overflow. Source:~\cite{data:surveyResultsCSV}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: stack\_overflow\_survey\_2024}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}surveyResultsCSV} \\
+URL & \url{https://github.com/StackExchange/Survey/raw/refs/heads/main/packages/archive/2024/results.csv} \\
+License & \url{https://opendatacommons.org/licenses/odbl/1-0/} \\
+File & \texttt{results.\allowbreak{}csv} \\
+Size & 159525875 B, 65,437 rows, 114 columns \\
+SHA-256 & \texttt{7f2c2dbf\allowbreak{}6989d00b\allowbreak{}80a7351d\allowbreak{}e4bb3af4\allowbreak{}b52b21cc\allowbreak{}52d5c947\allowbreak{}891bbc4f\allowbreak{}4e5cbe49} \\
+Note & Stack Overflow Developer Survey 2024, fielded 19 May - 20 June 2024; 65,437 qualified responses from 185 countries. Recruited mainly via Stack Overflow's own channels (self-selection). Salaries self-reported and converted to USD by Stack Overflow at the 11 June 2024 rate. \\
+Note & Same data as the Kaggle copy registered in the TUWEL Wiki; taken from Stack Overflow's official archive on GitHub to use the original source. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+1 of 2 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Each metric against its threshold}
+\small
+\begin{tabularx}{\linewidth}{@{}YrL{1.5cm}l@{}}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Threshold} & \textbf{Status} \\
+\midrule
+Plausible Salary Share & 97.5\,\% & $\geq$ 95\,\% & \textcolor{met}{met} \\
+Well-Represented Country Share & 89.28\,\% & $\geq$ 90\,\% & \textcolor{notmet}{\textbf{not met}} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:surveyResultsCSV} \emph{stack\_overflow\_survey\_2024}. Dataset. \url{https://github.com/StackExchange/Survey/raw/refs/heads/main/packages/archive/2024/results.csv} License: \url{https://opendatacommons.org/licenses/odbl/1-0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student A & 15:41:32 & -- & results.csv $\rightarrow$ -- \\
+Data Ingestion & Data Understanding & Student A & 15:41:36 & 6.922 & results.csv $\rightarrow$ raw\_\allowbreak{}survey\_\allowbreak{}data \\
+Data Processing & Data Preparation & Student B & 15:41:46 & 0.1719 & raw\_\allowbreak{}survey\_\allowbreak{}data $\rightarrow$ test\_\allowbreak{}data, training\_\allowbreak{}data \\
+Feature Engineering & Data Preparation & Student B & 15:41:47 & 2.25 & test\_\allowbreak{}data, training\_\allowbreak{}data $\rightarrow$ test\_\allowbreak{}feature\_\allowbreak{}data, training\_\allowbreak{}feature\_\allowbreak{}data \\
+Compile results & Results & Student B & 15:41:58 & 0 & raw\_\allowbreak{}survey\_\allowbreak{}data, test\_\allowbreak{}data, training\_\allowbreak{}data, test\_\allowbreak{}feature\_\allowbreak{}data, training\_\allowbreak{}feature\_\allowbreak{}data $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Ingestion}] 2a: The file has 114 columns: 14 numeric and 100 text columns, of which 57 are multi-select answers (values separated by ';'). We use the target ConvertedCompYearly (USD per year) and a shortlist of 16 features: Country, Age, EdLevel, YearsCode, YearsCodePro, WorkExp, DevType, OrgSize, RemoteWork, Employment, MainBranch, Industry, ICorPM, LanguageHaveWorkedWith, DatabaseHaveWorkedWith, PlatformHaveWorkedWith. \newline 2a: Scales and units of the shortlist: ConvertedCompYearly: ratio (target) [USD/year]; Country: nominal; Age: ordinal (bands) [years]; EdLevel: ordinal; YearsCode: ratio, stored as text [years]; YearsCodePro: ratio, stored as text [years]; WorkExp: ratio [years]; DevType: nominal; OrgSize: ordinal [employees]; RemoteWork: nominal; Employment: nominal; MainBranch: nominal; Industry: nominal; ICorPM: nominal; LanguageHaveWorkedWith: nominal set; DatabaseHaveWorkedWith: nominal set; PlatformHaveWorkedWith: nominal set. Multi-select features: Employment, LanguageHaveWorkedWith, DatabaseHaveWorkedWith, PlatformHaveWorkedWith. \newline 2a: YearsCode and YearsCodePro are numbers stored as text with the special values 'Less than 1 year' and 'More than 50 years'. The remaining columns (tool preferences, AI attitudes, Stack Overflow usage, survey feedback) are not used: they describe opinions or future wishes rather than the job, or are mostly empty. \newline 2b: Plausible salaries: median 66,769 USD, mean 83,705 USD, std 76,786 USD, skewness 3.34 (log10 scale: -1.12).  \newline 2b: Spearman correlation with salary: WorkExp +0.48, YearsCode +0.47, YearsCodePro +0.47. The experience variables are positively related to salary and strongly related to each other (e.g. WorkExp vs YearsCodePro +0.92), so they have nearly redundant information. \newline 2c: Salary is reported by 23435 of 65437 respondents (35.8 \%); the other rows have no target and cannot be used for training \newline 2c: 97.5 \% of reported salaries lie in the plausible range 1,000-1,000,000 USD/year (545 below, 41 above). Plausible Salary Share threshold (\textgreater{}= 95 \%) is met. Values below 1,000 USD are most likely monthly amounts or placeholder answers; values above 1,000,000 USD exceed even executive pay in the survey population. \newline 2c: Missing values among the rows with salary (\%): Industry 31.8, WorkExp 31.1, ICorPM 31.1, PlatformHaveWorkedWith 23.7, DatabaseHaveWorkedWith 12.6, YearsCodePro 0.4, LanguageHaveWorkedWith 0.4, YearsCode 0.2, DevType 0.1, OrgSize 0.1, RemoteWork 0.0, EdLevel 0.0, Age 0.0, Country 0.0, MainBranch 0.0, Employment 0.0. Possible reason: questions later in the survey are skipped more often. \newline 2c: Experience: WorkExp ranges from 0 to 50 years; 32 respondents report more than 45 years. 86 respondents report at least 5 more years of professional coding than of work experience (inconsistent answers). \newline 2d: fig1: salaries peak at 55-100k USD; 8.1 \% lie below 10k (long left tail on log scale) -\textgreater{} model log10(salary). \newline 2d: fig2: medians range from 17,945 (India) to 144,000 USD (United States); every country has answers near 1k USD (possibly monthly amounts). Country looks like a strong predictor. \newline 2d: fig3: median salary rises from 21,481 to 116,309 USD with experience, steepest in the first 10 years. \newline 2d: fig4: top 5 countries give 45.3 \% of salary answers; India is under-represented relative to its developer population. \newline 2e: 39 of 166 countries have \textgreater{}= 100 salary answers; they cover 89.3 \% of salary answers. Well-Represented Country Share threshold (\textgreater{}= 90 \%) is NOT met: 64 countries have fewer than 10 answers. \newline 2e: DevType is unbalanced: 'Developer, full-stack' has 8290 answers (35.4 \%), 8 of 34 roles have fewer than 100. \newline 2f: Biases in the data: (1) self-selection: engaged Stack Overflow users answer more often; (2) non-response: only about one third report a salary, and reporting may differ by country, age and role; (3) self-report bias: rounded or misremembered salaries; (4) temporal bias: 2024 salaries, no inflation adjustment for later use. \newline 2f: Questions for an external expert: (1) Did respondents include stock options and bonuses consistently in total compensation? (2) Are very low values monthly salaries or real yearly salaries in low-income countries? (3) How representative is the survey of all developers in each country?) \newline 2g: Actions for Data Preparation: (1) keep only rows with a reported salary (23435 rows); (2) remove implausible salaries outside 1,000-1,000,000 USD; (3) convert YearsCode/YearsCodePro text to numbers and check them against WorkExp; (4) impute or flag missing feature values (mode for categories, median for numbers, fitted on training data only); (5) merge countries with \textless{} 100 salary answers into world regions (risk Under-represented countries); (6) encode multi-select columns as dummies for the most frequent values only (e.g. top 20 languages); (7) exclude CompTotal and Currency (target leakage) and the opinion/usage columns; (8) split training/test data stratified by region, before any imputation or encoding is fitted.
+\item[{Data Processing}] 3a. Retry with NumPy after the SciPy import failed under Windows Application Control. Of 65437 unique IDs, 42002 lack the USD target, including 10305 with original pay. Exclude 545 below 1000 and 41 above 1000000 USD per the exported project definition, retaining 22849. This screen may exclude real extremes. Use the 16 fields from 2a. Exclude compensation inputs, preferences and usage fields. ID is an audit index only. \newline 3a. Approximate open experience bands by 0.5 and 51 years. Keep 86 gaps strictly above five years for review because coding and employment histories may differ. Map residence using areas, retaining Nomadic separately. Stratify by Region with NumPy RandomState and largest-remainder training quotas, seed 42, test fraction 0.2, before fitting. Reserve one fifth for evaluation while keeping most records for later model selection. No held-out region.                              eligible  train  test
+Region                                            
+Europe                          11927   9541  2386
+Northern America                 5515   4412  1103
+Asia                             2892   2314   578
+Latin America and Caribbean      1354   1083   271
+Oceania                           665    532   133
+Africa                            492    394    98
+Nomadic                             4      3     1 \newline 3b. Complete cases would leave 11244 rows and select optional-module participants. Do not replace missing targets, clip valid high earners inside the band, or apply a logarithm now. Keep USD for the relative-error criterion. Reserve scaling and any log-target comparison for model validation.
+\item[{Feature Engineering}] 3a. Train-only medians \{'YearsCode': 12.0, 'YearsCodePro': 8.0, 'WorkExp': 9.0\} with missing flags. Categorical indicators use train levels, unseen and empty labels give zero blocks, flags distinguish blanks. Keep countries with \textgreater{}=100 training observations (32); pool others by region to limit sparse groups. This does not fix survey coverage. Keep original groups in the indexed split for audits. Refit fit\_rules inside each later validation fold. 216 predictors, no missing cells. Exclude the unchanged target before fitting. \newline 3b. Avoid modal substitution for skipped professional questions and avoid encoding answer combinations as categories. Cap individual options at 20 per field by training frequency with alphabetical tie breaks to limit rare columns. Retain an other flag for unselected vocabulary. Do not equate blank technology answers with no experience. \newline 3c. Count distinct selected options per field, including rare tokens, to describe breadth, not proficiency. Pair zero counts with missing flags. Avoid experience ratios because near-zero or censored denominators distort them. Age and geography need subgroup evaluation; compare models without sensitive inputs before deployment. \newline 3d. Dated currency rates could help audit missing USD conversions if original units and conversion rules are verified. World Bank purchasing-power factors by country and year could support a separate cost-of-living comparison. Neither source was merged: purchasing power changes the target interpretation and unmatched rates can introduce bias.
+\item[{Compile results}] Interim submission: only the two observed data risks are measured. No prediction model or recruiter survey has been conducted yet.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}survey\_\allowbreak{}data} & Data Ingestion & results.csv & \texttt{a73801ad3abb} & -- \\
+\texttt{test\_\allowbreak{}data} & Data Processing & raw\_\allowbreak{}survey\_\allowbreak{}data & \texttt{f6dfd9674855} & -- \\
+\texttt{training\_\allowbreak{}data} & Data Processing & raw\_\allowbreak{}survey\_\allowbreak{}data & \texttt{02392187663e} & -- \\
+\texttt{test\_\allowbreak{}feature\_\allowbreak{}data} & Feature Engineering & test\_\allowbreak{}data, training\_\allowbreak{}data & \texttt{6894f3dbfd6c} & -- \\
+\texttt{training\_\allowbreak{}feature\_\allowbreak{}data} & Feature Engineering & test\_\allowbreak{}data, training\_\allowbreak{}data & \texttt{d89e6ab9d297} & -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_survey\_data}
+65,437 rows, 114 columns; generated by Data Ingestion.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{ResponseId} & Integer & 0 & 65,437 & 1 & 65,437 & 32,719 & 32,719 & 18,890 \\
+\texttt{MainBranch} & Text & 0 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Age} & Text & 0 & 8 & -- & -- & -- & -- & -- \\
+\texttt{Employment} & Text & 0 & 110 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork} & Text & 10,631 & 3 & -- & -- & -- & -- & -- \\
+\texttt{Check} & Text & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{CodingActivities} & Text & 10,971 & 118 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel} & Text & 4653 & 8 & -- & -- & -- & -- & -- \\
+\texttt{LearnCode} & Text & 4949 & 418 & -- & -- & -- & -- & -- \\
+\texttt{LearnCodeOnline} & Text & 16,200 & 10,853 & -- & -- & -- & -- & -- \\
+\texttt{TechDoc} & Text & 24,540 & 113 & -- & -- & -- & -- & -- \\
+\texttt{YearsCode} & Text & 5568 & 52 & -- & -- & -- & -- & -- \\
+\texttt{YearsCodePro} & Text & 13,827 & 52 & -- & -- & -- & -- & -- \\
+\texttt{DevType} & Text & 5992 & 34 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize} & Text & 17,957 & 10 & -- & -- & -- & -- & -- \\
+\texttt{PurchaseInfluence} & Text & 18,031 & 3 & -- & -- & -- & -- & -- \\
+\texttt{BuyNewTool} & Text & 20,256 & 215 & -- & -- & -- & -- & -- \\
+\texttt{BuildvsBuy} & Text & 22,079 & 3 & -- & -- & -- & -- & -- \\
+\texttt{TechEndorse} & Text & 21,769 & 386 & -- & -- & -- & -- & -- \\
+\texttt{Country} & Text & 6507 & 185 & -- & -- & -- & -- & -- \\
+\texttt{Currency} & Text & 18,753 & 142 & -- & -- & -- & -- & -- \\
+\texttt{CompTotal} & Float & 31,697 & 3337 & 0 & 1,000,000,000,000,000,162,545,277,246,339,097,227,904,071,986,031,452,381,501,504,981,983,615,182,576,228,378,136,120,296,965,701,983,510,464,738,707,067,395,631,197,433,897,752,887,331,883,780,669,440 & 29,638,411,381,149,976,434,844,996,221,255,135,810,973,346,761,641,119,443,102,059,683,642,337,023,745,002,072,541,016,011,726,778,410,233,362,892,066,394,456,411,829,798,103,125,811,458,473,984 & 110,000 & 5,444,117,135,142,297,852,662,284,923,089,891,085,287,507,383,810,550,263,112,532,649,055,881,882,177,265,287,407,295,512,315,682,219,200,529,825,363,197,301,258,665,890,740,227,694,357,794,258,944 \\
+\texttt{LanguageHaveWorkedWith} & Text & 5692 & 23,864 & -- & -- & -- & -- & -- \\
+\texttt{LanguageWantToWorkWith} & Text & 9685 & 22,769 & -- & -- & -- & -- & -- \\
+\texttt{LanguageAdmired} & Text & 14,565 & 12,335 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith} & Text & 15,183 & 9050 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseWantToWorkWith} & Text & 22,879 & 8478 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseAdmired} & Text & 26,880 & 4051 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith} & Text & 23,071 & 5467 & -- & -- & -- & -- & -- \\
+\texttt{PlatformWantToWorkWith} & Text & 30,905 & 4784 & -- & -- & -- & -- & -- \\
+\texttt{PlatformAdmired} & Text & 34,060 & 2556 & -- & -- & -- & -- & -- \\
+\texttt{WebframeHaveWorkedWith} & Text & 20,276 & 12,235 & -- & -- & -- & -- & -- \\
+\texttt{WebframeWantToWorkWith} & Text & 26,902 & 11,654 & -- & -- & -- & -- & -- \\
+\texttt{WebframeAdmired} & Text & 30,494 & 5460 & -- & -- & -- & -- & -- \\
+\texttt{EmbeddedHaveWorkedWith} & Text & 43,223 & 1630 & -- & -- & -- & -- & -- \\
+\texttt{EmbeddedWantToWorkWith} & Text & 47,837 & 1471 & -- & -- & -- & -- & -- \\
+\texttt{EmbeddedAdmired} & Text & 48,704 & 1053 & -- & -- & -- & -- & -- \\
+\texttt{MiscTechHaveWorkedWith} & Text & 25,994 & 9288 & -- & -- & -- & -- & -- \\
+\texttt{MiscTechWantToWorkWith} & Text & 32,473 & 10,263 & -- & -- & -- & -- & -- \\
+\texttt{MiscTechAdmired} & Text & 35,841 & 4917 & -- & -- & -- & -- & -- \\
+\texttt{ToolsTechHaveWorkedWith} & Text & 12,955 & 19,883 & -- & -- & -- & -- & -- \\
+\texttt{ToolsTechWantToWorkWith} & Text & 19,353 & 16,549 & -- & -- & -- & -- & -- \\
+\texttt{ToolsTechAdmired} & Text & 21,440 & 11,804 & -- & -- & -- & -- & -- \\
+\texttt{NEWCollabToolsHaveWorkedWith} & Text & 7845 & 14,168 & -- & -- & -- & -- & -- \\
+\texttt{NEWCollabToolsWantToWorkWith} & Text & 13,350 & 9751 & -- & -- & -- & -- & -- \\
+\texttt{NEWCollabToolsAdmired} & Text & 14,726 & 7545 & -- & -- & -- & -- & -- \\
+\texttt{OpSysPersonal use} & Text & 7263 & 2488 & -- & -- & -- & -- & -- \\
+\texttt{OpSysProfessional use} & Text & 12,464 & 2032 & -- & -- & -- & -- & -- \\
+\texttt{OfficeStackAsyncHaveWorkedWith} & Text & 17,344 & 6014 & -- & -- & -- & -- & -- \\
+\texttt{OfficeStackAsyncWantToWorkWith} & Text & 26,471 & 3801 & -- & -- & -- & -- & -- \\
+\texttt{OfficeStackAsyncAdmired} & Text & 28,233 & 2661 & -- & -- & -- & -- & -- \\
+\texttt{OfficeStackSyncHaveWorkedWith} & Text & 9892 & 5049 & -- & -- & -- & -- & -- \\
+\texttt{OfficeStackSyncWantToWorkWith} & Text & 18,726 & 3205 & -- & -- & -- & -- & -- \\
+\texttt{OfficeStackSyncAdmired} & Text & 20,725 & 2555 & -- & -- & -- & -- & -- \\
+\texttt{AISearchDevHaveWorkedWith} & Text & 20,984 & 2663 & -- & -- & -- & -- & -- \\
+\texttt{AISearchDevWantToWorkWith} & Text & 28,736 & 2361 & -- & -- & -- & -- & -- \\
+\texttt{AISearchDevAdmired} & Text & 29,894 & 1488 & -- & -- & -- & -- & -- \\
+\texttt{NEWSOSites} & Text & 5151 & 32 & -- & -- & -- & -- & -- \\
+\texttt{SOVisitFreq} & Text & 5901 & 5 & -- & -- & -- & -- & -- \\
+\texttt{SOAccount} & Text & 5877 & 3 & -- & -- & -- & -- & -- \\
+\texttt{SOPartFreq} & Text & 20,200 & 6 & -- & -- & -- & -- & -- \\
+\texttt{SOHow} & Text & 6475 & 111 & -- & -- & -- & -- & -- \\
+\texttt{SOComm} & Text & 6274 & 6 & -- & -- & -- & -- & -- \\
+\texttt{AISelect} & Text & 4530 & 3 & -- & -- & -- & -- & -- \\
+\texttt{AISent} & Text & 19,564 & 6 & -- & -- & -- & -- & -- \\
+\texttt{AIBen} & Text & 28,543 & 113 & -- & -- & -- & -- & -- \\
+\texttt{AIAcc} & Text & 28,135 & 5 & -- & -- & -- & -- & -- \\
+\texttt{AIComplex} & Text & 28,416 & 5 & -- & -- & -- & -- & -- \\
+\texttt{AIToolCurrently Using} & Text & 30,365 & 1310 & -- & -- & -- & -- & -- \\
+\texttt{AIToolInterested in Using} & Text & 34,746 & 1949 & -- & -- & -- & -- & -- \\
+\texttt{AIToolNot interested in Using} & Text & 41,023 & 1531 & -- & -- & -- & -- & -- \\
+\texttt{AINextMuch more integrated} & Text & 51,999 & 700 & -- & -- & -- & -- & -- \\
+\texttt{AINextNo change} & Text & 52,939 & 539 & -- & -- & -- & -- & -- \\
+\texttt{AINextMore integrated} & Text & 41,009 & 884 & -- & -- & -- & -- & -- \\
+\texttt{AINextLess integrated} & Text & 63,082 & 249 & -- & -- & -- & -- & -- \\
+\texttt{AINextMuch less integrated} & Text & 64,289 & 286 & -- & -- & -- & -- & -- \\
+\texttt{AIThreat} & Text & 20,748 & 3 & -- & -- & -- & -- & -- \\
+\texttt{AIEthics} & Text & 23,889 & 126 & -- & -- & -- & -- & -- \\
+\texttt{AIChallenges} & Text & 27,906 & 232 & -- & -- & -- & -- & -- \\
+\texttt{TBranch} & Text & 20,960 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM} & Text & 35,636 & 2 & -- & -- & -- & -- & -- \\
+\texttt{WorkExp} & Float & 35,779 & 51 & 0 & 50 & 11.47 & 9 & 9.169 \\
+\texttt{Knowledge\_\allowbreak{}1} & Text & 36,773 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}2} & Text & 37,416 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}3} & Text & 37,342 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}4} & Text & 37,407 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}5} & Text & 37,557 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}6} & Text & 37,573 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}7} & Text & 37,659 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}8} & Text & 37,679 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Knowledge\_\allowbreak{}9} & Text & 37,802 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Frequency\_\allowbreak{}1} & Text & 37,068 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Frequency\_\allowbreak{}2} & Text & 37,073 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Frequency\_\allowbreak{}3} & Text & 37,727 & 5 & -- & -- & -- & -- & -- \\
+\texttt{TimeSearching} & Text & 36,526 & 5 & -- & -- & -- & -- & -- \\
+\texttt{TimeAnswering} & Text & 36,593 & 5 & -- & -- & -- & -- & -- \\
+\texttt{Frustration} & Text & 37,186 & 954 & -- & -- & -- & -- & -- \\
+\texttt{ProfessionalTech} & Text & 37,673 & 514 & -- & -- & -- & -- & -- \\
+\texttt{ProfessionalCloud} & Text & 36,946 & 3 & -- & -- & -- & -- & -- \\
+\texttt{ProfessionalQuestion} & Text & 36,630 & 9 & -- & -- & -- & -- & -- \\
+\texttt{Industry} & Text & 36,579 & 15 & -- & -- & -- & -- & -- \\
+\texttt{JobSatPoints\_\allowbreak{}1} & Float & 36,113 & 91 & 0 & 100 & 18.58 & 10 & 25.97 \\
+\texttt{JobSat} & Float & 36,311 & 11 & 0 & 10 & 6.935 & 7 & 2.088 \\
+\texttt{JobSatPoints\_\allowbreak{}4} & Float & 36,044 & 72 & 0 & 100 & 7.522 & 0 & 18.42 \\
+\texttt{JobSatPoints\_\allowbreak{}5} & Float & 36,026 & 78 & 0 & 100 & 10.06 & 0 & 21.83 \\
+\texttt{JobSatPoints\_\allowbreak{}6} & Float & 35,987 & 93 & 0 & 100 & 24.34 & 20 & 27.09 \\
+\texttt{JobSatPoints\_\allowbreak{}7} & Float & 35,989 & 91 & 0 & 100 & 22.97 & 15 & 27.02 \\
+\texttt{JobSatPoints\_\allowbreak{}8} & Float & 35,981 & 89 & 0 & 100 & 20.28 & 10 & 26.11 \\
+\texttt{JobSatPoints\_\allowbreak{}9} & Float & 35,981 & 85 & 0 & 100 & 16.17 & 5 & 24.85 \\
+\texttt{JobSatPoints\_\allowbreak{}10} & Float & 35,987 & 75 & 0 & 100 & 10.96 & 0 & 22.91 \\
+\texttt{JobSatPoints\_\allowbreak{}11} & Float & 35,992 & 79 & 0 & 100 & 9.954 & 0 & 21.78 \\
+\texttt{SurveyLength} & Text & 9255 & 3 & -- & -- & -- & -- & -- \\
+\texttt{SurveyEase} & Text & 9199 & 3 & -- & -- & -- & -- & -- \\
+\texttt{ConvertedCompYearly} & Float & 42,002 & 6113 & 1 & 16,256,603 & 86,155 & 65,000 & 186,757 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{test\_data}
+4570 rows, 18 columns; generated by Data Processing.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Country} & Text & 0 & 128 & -- & -- & -- & -- & -- \\
+\texttt{Age} & Text & 0 & 8 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel} & Text & 0 & 8 & -- & -- & -- & -- & -- \\
+\texttt{YearsCode} & Float & 8 & 52 & 0.5 & 51 & 15.25 & 12 & 9.893 \\
+\texttt{YearsCodePro} & Float & 18 & 49 & 0.5 & 51 & 10.35 & 8 & 8.676 \\
+\texttt{WorkExp} & Float & 1455 & 49 & 0 & 50 & 11.13 & 9 & 8.82 \\
+\texttt{DevType} & Text & 4 & 34 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize} & Text & 8 & 10 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork} & Text & 1 & 3 & -- & -- & -- & -- & -- \\
+\texttt{Employment} & Text & 0 & 32 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry} & Text & 1491 & 15 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM} & Text & 1459 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith} & Text & 17 & 2733 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith} & Text & 586 & 1420 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith} & Text & 1089 & 869 & -- & -- & -- & -- & -- \\
+\texttt{ConvertedCompYearly} & Float & 0 & 1992 & 1000 & 900,000 & 84,187 & 66,592 & 75,609 \\
+\texttt{Region} & Text & 0 & 7 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{training\_data}
+18,279 rows, 18 columns; generated by Data Processing.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Country} & Text & 0 & 153 & -- & -- & -- & -- & -- \\
+\texttt{Age} & Text & 0 & 8 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel} & Text & 0 & 8 & -- & -- & -- & -- & -- \\
+\texttt{YearsCode} & Float & 34 & 52 & 0.5 & 51 & 15.21 & 12 & 9.895 \\
+\texttt{YearsCodePro} & Float & 65 & 52 & 0.5 & 51 & 10.34 & 8 & 8.625 \\
+\texttt{WorkExp} & Float & 5592 & 51 & 0 & 50 & 11.21 & 9 & 8.889 \\
+\texttt{DevType} & Text & 27 & 34 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize} & Text & 16 & 10 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork} & Text & 7 & 3 & -- & -- & -- & -- & -- \\
+\texttt{Employment} & Text & 0 & 52 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry} & Text & 5722 & 15 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM} & Text & 5581 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith} & Text & 60 & 8682 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith} & Text & 2298 & 4178 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith} & Text & 4323 & 2428 & -- & -- & -- & -- & -- \\
+\texttt{ConvertedCompYearly} & Float & 0 & 4973 & 1000 & 1,000,000 & 83,585 & 66,815 & 77,079 \\
+\texttt{Region} & Text & 0 & 7 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{test\_feature\_data}
+4570 rows, 217 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{YearsCode} & Float & 0 & 52 & 0.5 & 51 & 15.25 & 12 & 9.885 \\
+\texttt{YearsCodePro} & Float & 0 & 49 & 0.5 & 51 & 10.34 & 8 & 8.66 \\
+\texttt{WorkExp} & Float & 0 & 49 & 0 & 50 & 10.45 & 9 & 7.349 \\
+\texttt{Country\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{YearsCode\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{YearsCodePro\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{WorkExp\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Australia} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Austria} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Belgium} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Brazil} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Canada} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Czech Republic} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Denmark} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Finland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}France} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Germany} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Greece} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Hungary} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}India} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Israel} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Italy} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Mexico} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Netherlands} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}New Zealand} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Norway} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Pakistan} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Poland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Portugal} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Romania} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Russian Federation} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}South Africa} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Spain} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Sweden} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Switzerland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Turkey} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Ukraine} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}United Kingdom of Great Britain and Northern Ireland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}United States of America} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Africa} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Asia} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Europe} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Northern America} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Latin America and Caribbean} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Oceania} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Nomadic} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}18-\allowbreak{}24 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}25-\allowbreak{}34 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}35-\allowbreak{}44 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}45-\allowbreak{}54 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}55-\allowbreak{}64 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}65 years or older} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}Prefer not to say} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}Under 18 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Associate degree (A.\allowbreak{}A.\allowbreak{}, A.\allowbreak{}S.\allowbreak{}, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Bachelor’s degree (B.\allowbreak{}A.\allowbreak{}, B.\allowbreak{}S.\allowbreak{}, B.\allowbreak{}Eng.\allowbreak{}, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Master’s degree (M.\allowbreak{}A.\allowbreak{}, M.\allowbreak{}S.\allowbreak{}, M.\allowbreak{}Eng.\allowbreak{}, MBA, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Primary/\allowbreak{}elementary school} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Professional degree (JD, MD, Ph.\allowbreak{}D, Ed.\allowbreak{}D, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Secondary school (e.\allowbreak{}g.\allowbreak{} American high school, German Realschule or Gymnasium, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Some college/\allowbreak{}university study without earning a degree} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Something else} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Academic researcher} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Blockchain} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Cloud infrastructure engineer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Data engineer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Data or business analyst} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Data scientist or machine learning specialist} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Database administrator} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Designer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}DevOps specialist} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer Advocate} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer Experience} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, AI} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, QA or test} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, back-\allowbreak{}end} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, desktop or enterprise applications} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, embedded applications or devices} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, front-\allowbreak{}end} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, full-\allowbreak{}stack} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, game or graphics} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, mobile} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Educator} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Engineer, site reliability} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Engineering manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Hardware Engineer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Marketing or sales professional} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Other (please specify):\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Product manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Project manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Research \& Development role} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Scientist} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Security professional} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Senior Executive (C-\allowbreak{}Suite, VP, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Student} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}System administrator} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}1,000 to 4,999 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}10 to 19 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}10,000 or more employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}100 to 499 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}2 to 9 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}20 to 99 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}5,000 to 9,999 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}500 to 999 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}I don’t know} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}Just me -\allowbreak{} I am a freelancer, sole proprietor, etc.\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}Hybrid (some remote, some in-\allowbreak{}person)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}In-\allowbreak{}person} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}Remote} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch\_\allowbreak{}I am a developer by profession} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch\_\allowbreak{}I am not primarily a developer, but I write code sometimes as part of my work/\allowbreak{}studies} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Banking/\allowbreak{}Financial Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Computer Systems Design and Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Energy} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Fintech} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Government} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Healthcare} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Higher Education} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Insurance} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Internet, Telecomm or Information Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Manufacturing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Media \& Advertising Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Other:\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Retail and Consumer Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Software Development} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Transportation, or Supply Chain} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM\_\allowbreak{}Individual contributor} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM\_\allowbreak{}People manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Employed, full-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Independent contractor, freelancer, or self-\allowbreak{}employed} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Employed, part-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Student, full-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Student, part-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Not employed, but looking for work} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Retired} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Not employed, and not looking for work} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 4 & 1 & 4 & 1.166 & 1 & 0.404 \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}JavaScript} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Java} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}SQL} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}HTML/\allowbreak{}CSS} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Python} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}TypeScript} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Bash/\allowbreak{}Shell (all shells)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}C\#\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}C++} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}PHP} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}C} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}PowerShell} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Go} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Rust} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Kotlin} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Ruby} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Dart} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Lua} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Swift} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Groovy} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 23 & 0 & 22 & 5.256 & 5 & 2.998 \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}PostgreSQL} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}MySQL} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}SQLite} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Microsoft SQL Server} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}MongoDB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Redis} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}MariaDB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Elasticsearch} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Oracle} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Dynamodb} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}BigQuery} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cloud Firestore} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Firebase Realtime Database} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}H2} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cosmos DB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Supabase} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Microsoft Access} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Snowflake} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}InfluxDB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cassandra} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 18 & 0 & 19 & 2.663 & 2 & 2.199 \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Amazon Web Services (AWS)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Microsoft Azure} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Google Cloud} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cloudflare} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Firebase} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Digital Ocean} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Vercel} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Heroku} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}VMware} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Netlify} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Hetzner} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Supabase} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Managed Hosting} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Linode, now Akamai} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}OVH} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}OpenShift} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Fly.\allowbreak{}io} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Oracle Cloud Infrastructure (OCI)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Databricks} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Render} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 16 & 0 & 16 & 1.734 & 1 & 1.739 \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ConvertedCompYearly} & Float & 0 & 1992 & 1000 & 900,000 & 84,187 & 66,592 & 75,609 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{training\_feature\_data}
+18,279 rows, 217 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{YearsCode} & Float & 0 & 52 & 0.5 & 51 & 15.21 & 12 & 9.887 \\
+\texttt{YearsCodePro} & Float & 0 & 52 & 0.5 & 51 & 10.33 & 8 & 8.61 \\
+\texttt{WorkExp} & Float & 0 & 51 & 0 & 50 & 10.53 & 9 & 7.476 \\
+\texttt{Country\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{YearsCode\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{YearsCodePro\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{WorkExp\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}missing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Australia} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Austria} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Belgium} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Brazil} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Canada} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Czech Republic} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Denmark} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Finland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}France} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Germany} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Greece} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Hungary} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}India} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Israel} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Italy} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Mexico} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Netherlands} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}New Zealand} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Norway} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Pakistan} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Poland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Portugal} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Romania} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Russian Federation} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}South Africa} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Spain} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Sweden} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Switzerland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Turkey} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Ukraine} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}United Kingdom of Great Britain and Northern Ireland} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}United States of America} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Africa} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Asia} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Europe} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Northern America} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Latin America and Caribbean} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Oceania} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Market\_\allowbreak{}Region:\allowbreak{}Nomadic} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}18-\allowbreak{}24 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}25-\allowbreak{}34 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}35-\allowbreak{}44 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}45-\allowbreak{}54 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}55-\allowbreak{}64 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}65 years or older} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}Prefer not to say} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Age\_\allowbreak{}Under 18 years old} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Associate degree (A.\allowbreak{}A.\allowbreak{}, A.\allowbreak{}S.\allowbreak{}, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Bachelor’s degree (B.\allowbreak{}A.\allowbreak{}, B.\allowbreak{}S.\allowbreak{}, B.\allowbreak{}Eng.\allowbreak{}, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Master’s degree (M.\allowbreak{}A.\allowbreak{}, M.\allowbreak{}S.\allowbreak{}, M.\allowbreak{}Eng.\allowbreak{}, MBA, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Primary/\allowbreak{}elementary school} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Professional degree (JD, MD, Ph.\allowbreak{}D, Ed.\allowbreak{}D, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Secondary school (e.\allowbreak{}g.\allowbreak{} American high school, German Realschule or Gymnasium, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Some college/\allowbreak{}university study without earning a degree} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{EdLevel\_\allowbreak{}Something else} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Academic researcher} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Blockchain} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Cloud infrastructure engineer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Data engineer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Data or business analyst} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Data scientist or machine learning specialist} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Database administrator} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Designer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}DevOps specialist} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer Advocate} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer Experience} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, AI} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, QA or test} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, back-\allowbreak{}end} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, desktop or enterprise applications} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, embedded applications or devices} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, front-\allowbreak{}end} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, full-\allowbreak{}stack} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, game or graphics} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Developer, mobile} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Educator} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Engineer, site reliability} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Engineering manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Hardware Engineer} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Marketing or sales professional} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Other (please specify):\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Product manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Project manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Research \& Development role} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Scientist} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Security professional} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Senior Executive (C-\allowbreak{}Suite, VP, etc.\allowbreak{})} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}Student} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DevType\_\allowbreak{}System administrator} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}1,000 to 4,999 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}10 to 19 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}10,000 or more employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}100 to 499 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}2 to 9 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}20 to 99 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}5,000 to 9,999 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}500 to 999 employees} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}I don’t know} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{OrgSize\_\allowbreak{}Just me -\allowbreak{} I am a freelancer, sole proprietor, etc.\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}Hybrid (some remote, some in-\allowbreak{}person)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}In-\allowbreak{}person} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{RemoteWork\_\allowbreak{}Remote} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch\_\allowbreak{}I am a developer by profession} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{MainBranch\_\allowbreak{}I am not primarily a developer, but I write code sometimes as part of my work/\allowbreak{}studies} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Banking/\allowbreak{}Financial Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Computer Systems Design and Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Energy} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Fintech} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Government} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Healthcare} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Higher Education} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Insurance} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Internet, Telecomm or Information Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Manufacturing} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Media \& Advertising Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Other:\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Retail and Consumer Services} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Software Development} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Industry\_\allowbreak{}Transportation, or Supply Chain} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM\_\allowbreak{}Individual contributor} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ICorPM\_\allowbreak{}People manager} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Employed, full-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Independent contractor, freelancer, or self-\allowbreak{}employed} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Employed, part-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Student, full-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Student, part-\allowbreak{}time} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Not employed, but looking for work} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Retired} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}Not employed, and not looking for work} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 5 & 1 & 8 & 1.175 & 1 & 0.4203 \\
+\texttt{Employment\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 1 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}JavaScript} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Java} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}SQL} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}HTML/\allowbreak{}CSS} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Python} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}TypeScript} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Bash/\allowbreak{}Shell (all shells)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}C\#\allowbreak{}} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}C++} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}PHP} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}C} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}PowerShell} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Go} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Rust} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Kotlin} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Ruby} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Dart} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Lua} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Swift} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Groovy} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 32 & 0 & 49 & 5.308 & 5 & 3.023 \\
+\texttt{LanguageHaveWorkedWith\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}PostgreSQL} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}MySQL} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}SQLite} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Microsoft SQL Server} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}MongoDB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Redis} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}MariaDB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Elasticsearch} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Oracle} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Dynamodb} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}BigQuery} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cloud Firestore} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Firebase Realtime Database} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}H2} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cosmos DB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Supabase} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Microsoft Access} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Snowflake} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}InfluxDB} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cassandra} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 21 & 0 & 35 & 2.734 & 2 & 2.269 \\
+\texttt{DatabaseHaveWorkedWith\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Amazon Web Services (AWS)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Microsoft Azure} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Google Cloud} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Cloudflare} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Firebase} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Digital Ocean} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Vercel} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Heroku} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}VMware} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Netlify} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Hetzner} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Supabase} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Managed Hosting} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Linode, now Akamai} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}OVH} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}OpenShift} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Fly.\allowbreak{}io} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Oracle Cloud Infrastructure (OCI)} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Databricks} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}Render} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}count} & Integer & 0 & 20 & 0 & 27 & 1.768 & 1 & 1.801 \\
+\texttt{PlatformHaveWorkedWith\_\allowbreak{}\_\allowbreak{}other} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{ConvertedCompYearly} & Float & 0 & 4973 & 1000 & 1,000,000 & 83,585 & 66,815 & 77,079 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.14.2 on Windows-11-10.0.26300-SP0, with these imported packages:
+\begin{multicols}{3}\footnotesize
+asttokens \hfill 3.0.1\\
+colorama \hfill 0.4.6\\
+comm \hfill 0.2.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.20\\
+decorator \hfill 5.2.1\\
+defusedxml \hfill 0.7.1\\
+executing \hfill 2.2.1\\
+ipykernel \hfill 7.2.0\\
+ipython \hfill 9.10.0\\
+isodate \hfill 0.7.2\\
+jedi \hfill 0.19.2\\
+jupyter\_client \hfill 8.8.0\\
+jupyter\_core \hfill 5.9.1\\
+kiwisolver \hfill 1.5.0\\
+matplotlib \hfill 3.10.9\\
+matplotlib-inline \hfill 0.2.1\\
+numpy \hfill 2.4.4\\
+packaging \hfill 25.0\\
+pandas \hfill 2.3.3\\
+parso \hfill 0.8.6\\
+pillow \hfill 12.2.0\\
+platformdirs \hfill 4.5.1\\
+prompt\_toolkit \hfill 3.0.52\\
+psutil \hfill 7.2.2\\
+pure\_eval \hfill 0.2.3\\
+Pygments \hfill 2.19.2\\
+pyparsing \hfill 3.3.2\\
+python-dateutil \hfill 2.9.0.post0\\
+pytz \hfill 2026.6\\
+pyzmq \hfill 27.1.0\\
+rdflib \hfill 6.2.0\\
+setuptools \hfill 65.4.0\\
+six \hfill 1.17.0\\
+SPARQLWrapper \hfill 2.0.0\\
+stack-data \hfill 0.6.3\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.5.4\\
+traitlets \hfill 5.14.3\\
+wcwidth \hfill 0.6.0\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}ba6d27ed6404}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 130,129 \\
+\texttt{02\_\allowbreak{}dataProcessing.\allowbreak{}trace.\allowbreak{}ttl} & 47,145 \\
+\texttt{03\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 463,806 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 2926 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 24,285 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 674,388 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}
